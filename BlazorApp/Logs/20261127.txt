@@ -1,0 +1,13 @@
+﻿Timestamp,Level,Category,Operation,Message
+"2026-11-27T00:17:52.2453227Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 9."
+"2026-11-27T00:17:53.5930628Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 9."
+"2026-11-27T00:22:16.2509528Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 9."
+"2026-11-27T00:22:39.8775023Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 0."
+"2026-11-27T00:22:44.7197826Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 9."
+"2026-11-27T00:22:53.5997627Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 1."
+"2026-11-27T10:56:37.0728307Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 11."
+"2026-11-27T10:56:41.9286958Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 11."
+"2026-11-27T11:01:09.0927623Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 11."
+"2026-11-27T11:38:33.4238705Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 11."
+"2026-11-27T11:38:34.0832799Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 11."
+"2026-11-27T11:38:35.1410123Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 11."
