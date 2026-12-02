@@ -3,7 +3,7 @@ _DbScripts
 
 Create_Table_Logs.sql
 
-Sp_Get_Departments.sql
+Sp_Get_Departments.sqlgit status
 
 Sp_Set_Departments.sql
 

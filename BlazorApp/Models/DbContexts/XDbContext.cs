@@ -24,6 +24,7 @@ public class XDbContext(DbContextOptions<XDbContext> options) : DbContext(option
         // Tablolar ve şema
         modelBuilder.Entity<Department>().ToTable("Department", "School");
         modelBuilder.Entity<Student>().ToTable("Student", "School");
+        modelBuilder.Entity<Department>().ToTable("Department", "School", tb => tb.HasTrigger("TR_Department"));
         modelBuilder.Entity<LogEntryDb>().ToTable("Logs", "dbo", table => table.ExcludeFromMigrations());
         modelBuilder.Entity<LogEntryTrigger>().ToTable("Logs_Trigger", "dbo", table => table.ExcludeFromMigrations());
         modelBuilder.Entity<LogEntryTrigger>().Property(log => log.Operation).IsUnicode(false);
