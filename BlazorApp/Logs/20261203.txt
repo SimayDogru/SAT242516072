@@ -16,3 +16,7 @@
 "2026-12-03T12:17:23.5872877Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
 "2026-12-03T12:17:24.9379313Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
 "2026-12-03T12:17:39.5514620Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-03T12:40:00.3081605Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-03T12:40:03.2764764Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-03T12:40:11.0477061Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-03T12:40:49.3938536Z","Information","Departments_Logs","Save","Insert: 3, Update: 2, Delete: 2. -1: 2 delete | 0: 2 update | 1: 3 insert"

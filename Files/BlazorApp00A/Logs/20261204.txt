@@ -1,0 +1,10 @@
+﻿Timestamp,Level,Category,Operation,Message
+"2026-12-04T12:24:48.0809199Z","Information","Students_Logs","List","Kullanıcı: Anonim | Öğrenciler listelendi. Sayfa: 1, toplam: 1."
+"2026-12-04T12:25:42.6742986Z","Information","Students_Logs","List","Kullanıcı: Anonim | Öğrenciler listelendi. Sayfa: 1, toplam: 2."
+"2026-12-04T12:26:24.1506880Z","Information","Students_Logs","List","Kullanıcı: Anonim | Öğrenciler listelendi. Sayfa: 1, toplam: 2."
+"2026-12-04T12:39:23.0972858Z","Information","Students_Logs","List","Kullanıcı: Anonim | Öğrenciler listelendi. Sayfa: 1, toplam: 2."
+"2026-12-04T12:39:30.3580836Z","Information","Students_Logs","Save","Kullanıcı: Anonim | Insert: 1. - Silme: 0  | ~ Güncelleme: 0  | + Ekleme: 1 "
+"2026-12-04T12:39:36.1887817Z","Information","Students_Logs","Save","Kullanıcı: Anonim | Insert: 1. - Silme: 0  | ~ Güncelleme: 0  | + Ekleme: 1 "
+"2026-12-04T12:39:48.3524089Z","Information","Students_Logs","List","Kullanıcı: Anonim | Öğrenciler listelendi. Sayfa: 1, toplam: 4."
+"2026-12-04T12:39:48.4531662Z","Information","Students_Logs","List","Kullanıcı: Anonim | Öğrenciler listelendi. Sayfa: 1, toplam: 4."
+"2026-12-04T12:39:57.2863088Z","Information","Students_Logs","Save","Kullanıcı: Anonim | Update: 1, Delete: 1. - Silme: 1  | ~ Güncelleme: 1  | + Ekleme: 0 "
