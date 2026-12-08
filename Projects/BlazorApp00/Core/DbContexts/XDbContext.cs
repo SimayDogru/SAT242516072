@@ -1,7 +1,6 @@
 using Entities;
  
 using Microsoft.EntityFrameworkCore;
-
 using Logging;
 namespace DbContexts;
 
@@ -14,9 +13,9 @@ public class XDbContext(DbContextOptions<XDbContext> options) : DbContext(option
     public DbSet<Department> Departments { get; set; }
 
     public DbSet<Student> Students { get; set; }
+
     public DbSet<LogEntryDb> Logs { get; set; }
     public DbSet<LogEntryTrigger> LogsTrigger { get; set; }
-
 
     // Yapılandırma
  
@@ -30,7 +29,7 @@ public class XDbContext(DbContextOptions<XDbContext> options) : DbContext(option
         modelBuilder.Entity<Student>().ToTable("Student", "School",
         table => table.UseSqlOutputClause(false));
 
-
+        // Konum: OnModelCreating metodundaki tablo eşlemeleri.
         modelBuilder.Entity<LogEntryDb>().ToTable("Logs", "dbo", table => table.ExcludeFromMigrations());
         modelBuilder.Entity<LogEntryDb>().Property(log => log.Level).HasMaxLength(20);
         modelBuilder.Entity<LogEntryDb>().Property(log => log.Category).HasMaxLength(100);

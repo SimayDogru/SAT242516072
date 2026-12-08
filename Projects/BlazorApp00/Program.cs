@@ -51,9 +51,7 @@ builder.Services.AddScoped<IUnitOfWork>(_ => UnitOfWork.Create(connectionString)
 builder.Services.AddScoped(typeof(IDbProvider<>), typeof(DbProvider<>));
 builder.Services.AddTransient(typeof(IDbModel<>), typeof(DbModel<>));
 builder.Services.AddScoped<ModalService>();
-
 builder.Services.AddSingleton<FileStorage.ExternalFileStorageService>();
- 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
     options.UseSqlServer(connectionString));
@@ -80,7 +78,6 @@ builder.Services.AddScoped<DbLogger>();
 builder.Services.AddScoped<LogService>();
 
 builder.Services.AddScoped<LogReader>();
-
 
 var app = builder.Build();
 

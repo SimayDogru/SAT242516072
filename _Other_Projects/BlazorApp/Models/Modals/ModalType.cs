@@ -1,4 +1,3 @@
-
 namespace Modals;
 
 public enum ModalType

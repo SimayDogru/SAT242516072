@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BlazorApp00.Migrations.XDb
 {
     [DbContext(typeof(XDbContext))]
-    [Migration("20261203195117_Migration1")]
+    [Migration("20261203203635_Migration1")]
     partial class Migration1
     {
         /// <inheritdoc />
