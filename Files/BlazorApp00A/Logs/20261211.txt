@@ -1,0 +1,5 @@
+﻿Timestamp,Level,Category,Operation,Message
+"2026-12-11T11:55:33.7680393Z","Information","Students_Logs","List","Kullanıcı: sa | Öğrenciler listelendi. Sayfa: 1, toplam: 3."
+"2026-12-11T11:55:35.0458118Z","Information","Students_Logs","List","Kullanıcı: sa | Öğrenciler listelendi. Sayfa: 1, toplam: 3."
+"2026-12-11T12:09:41.7697187Z","Information","Students_Logs","List","Kullanıcı: sa | Öğrenciler listelendi. Sayfa: 1, toplam: 3."
+"2026-12-11T12:23:37.8327326Z","Information","Students_Logs","List","Kullanıcı: sa | Öğrenciler listelendi. Sayfa: 1, toplam: 3."

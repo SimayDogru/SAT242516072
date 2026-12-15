@@ -105,6 +105,13 @@
                         @ColumnLabel(property)
                     </th>
                 }
+                @if (RowActions is not null)
+                {
+                    <th class="text-nowrap">
+                        @RowActionsTitle
+                    </th>
+                }
+
                 @* Formda yeni kayıt açma *@
                 @if (ShowFormActions)
                 {
@@ -237,6 +244,13 @@
                             }
                         </td>
                     }
+                    @if (RowActions is not null)
+                    {
+                        <td class="text-nowrap">
+                            @RowActions(row.Item)
+                        </td>
+                    }
+
                     @* Bekleyen işlemi iptal etme, formda güncelleme ve silme *@
                     @if (ShowFormActions)
                     {
@@ -320,6 +334,12 @@
     public EventCallback<TItem> OnDelete { get; set; }
 
     [Parameter]
+    public RenderFragment<TItem>? RowActions { get; set; }
+
+    [Parameter]
+    public string RowActionsTitle { get; set; } = "İşlemler";
+
+    [Parameter]
     public string NoImageUrl { get; set; } = "images/no-image.svg";
 
     [Parameter]
@@ -385,7 +405,9 @@
     private void ImageFailed(TItem item, PropertyInfo property)
     {
         if (property.GetValue(item) is string path)
+        {
             failedImages.Add(path);
+        }
     }
 
     private string DisplayValue(TItem item, PropertyInfo property)
@@ -404,14 +426,20 @@
     private Task SelectRows(bool selected)
     {
         foreach (var row in Model.Items)
+        {
             row.Selected = selected;
+        }
+
         return OnSelectionChanged.InvokeAsync();
     }
 
     private Task InvertSelection()
     {
         foreach (var row in Model.Items)
+        {
             row.Selected = !row.Selected;
+        }
+
         return OnSelectionChanged.InvokeAsync();
     }
 
@@ -428,7 +456,10 @@
     private void AddRow()
     {
         if (Model.IsBusy)
+        {
             return;
+        }
+
         Model.Items
             .Insert(0, new DbItem<TItem>(Activator.CreateInstance<TItem>(), true));
     }
@@ -436,7 +467,10 @@
     private void ToggleOperation(DbItem<TItem> row, Operation operation)
     {
         if (row.Original is null)
+        {
             return;
+        }
+
         if (row.Operation == operation)
         {
             row.Item = row.Original;
@@ -456,14 +490,19 @@
         var copy = Activator.CreateInstance<TItem>();
         var properties = typeof(TItem).GetProperties().Where(p => p.CanRead && p.CanWrite);
         foreach (var property in properties)
+        {
             property.SetValue(copy, property.GetValue(item));
+        }
+
         return copy;
     }
 
     private void Cancel(DbItem<TItem> row)
     {
         if (row.Original is null)
+        {
             Model.Items.Remove(row);
+        }
         else
         {
             row.Item = row.Original;
@@ -481,14 +520,20 @@
         var selected = Model.Items.Where(row => row.Selected && row.Original is not null).ToArray();
         var clear = selected.Length > 0 && selected.All(row => row.Operation == operation);
         foreach (var row in selected)
+        {
             if (clear || row.Operation != operation)
+            {
                 ToggleOperation(row, operation);
+            }
+        }
     }
 
     private void CancelSelected()
     {
         foreach (var row in Model.Items.Where(row => row.Selected).ToArray())
+        {
             Cancel(row);
+        }
     }
 
     private Task SaveAsync() => OnSave.InvokeAsync();
@@ -500,9 +545,13 @@
     private async Task NewAsync()
     {
         if (OnNew.HasDelegate)
+        {
             await OnNew.InvokeAsync();
+        }
         else
+        {
             AddRow();
+        }
     }
 
     #endregion

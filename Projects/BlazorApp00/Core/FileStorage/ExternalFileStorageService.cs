@@ -1,17 +1,17 @@
 using Microsoft.Extensions.FileProviders;
-
+ 
 namespace FileStorage;
-
+ 
 public sealed class ExternalFileStorageService : IDisposable
 {
     public string RootPath { get; }
     public string StaticFilesRootPath { get; }
     public string AppDataRootPath { get; }
     public string LanguagesRootPath { get; }
-
+ 
     public const string RequestPath = "/uploads";
     public PhysicalFileProvider Provider { get; }
-
+ 
     public ExternalFileStorageService(IWebHostEnvironment environment, IConfiguration configuration)
     {
         // Göreceli kök, uygulamanın içerik klasörüne göre çözülür; site yolu ayardan değiştirilebilir.
@@ -25,13 +25,13 @@ public sealed class ExternalFileStorageService : IDisposable
         Directory.CreateDirectory(AppDataRootPath);
         Directory.CreateDirectory(LanguagesRootPath);
         Provider = new(StaticFilesRootPath);
-
+ 
         // InitData yalnızca başlangıç kaynağıdır; mevcut kalıcı dosyalar korunur.
         var initialData = Path.Combine(environment.ContentRootPath, "InitData");
         SeedDirectory(Path.Combine(initialData, "App_Data"), AppDataRootPath);
         SeedDirectory(Path.Combine(initialData, "Languages"), LanguagesRootPath);
     }
-
+ 
     private static void SeedDirectory(string sourceRoot, string targetRoot)
     {
         if (!Directory.Exists(sourceRoot))
@@ -43,7 +43,7 @@ public sealed class ExternalFileStorageService : IDisposable
             SeedFile(source, target);
         }
     }
-
+ 
     private static void SeedFile(string source, string target)
     {
         if (File.Exists(target))
@@ -67,7 +67,7 @@ public sealed class ExternalFileStorageService : IDisposable
                 File.Delete(temporary);
         }
     }
-
+ 
     public string AppDataFile(string name) => Path.Combine(AppDataRootPath, Path.GetFileName(name));
     public string PhysicalPath(string relative)
     {
@@ -78,7 +78,7 @@ public sealed class ExternalFileStorageService : IDisposable
             throw new InvalidOperationException("Dosya statik klasör içinde olmalıdır.");
         return path;
     }
-
+ 
     public string Url(string relative) => RequestPath + "/" + string.Join('/', relative.Split('/').Select(Uri.EscapeDataString));
     public string FromUrl(string url)
     {
@@ -86,6 +86,8 @@ public sealed class ExternalFileStorageService : IDisposable
             throw new InvalidOperationException("Yerel dosya adresi bekleniyor.");
         return PhysicalPath(Uri.UnescapeDataString(url[(RequestPath.Length + 1)..]));
     }
-
+ 
     public void Dispose() => Provider.Dispose();
 }
+ 
+ 
