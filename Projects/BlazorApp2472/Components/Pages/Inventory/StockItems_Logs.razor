@@ -1,0 +1,106 @@
+@page "/stock-items-logs"
+@attribute [NavMenuAuthorize("stock-items-logs")]
+
+@using BlazorApp2472.Components.EFComponents
+@using DbContexts
+@using Entities
+@using EFClasses
+@using Entity = Entities.StockItem
+@using Enums
+@using Extensions
+@using FieldDefinitions
+@using Microsoft.EntityFrameworkCore
+
+@inject IDbContextFactory<XDbContext> Factory
+@inject ModalService Modal
+@inject Logging.LogService LogService
+
+<XPageTitle Title="Stok kayıtları - günlükler" />
+<EFFilter TItem="Entity" Model="model" OnChanged="LoadAsync" />
+<EFSort TItem="Entity" Model="model" OnChanged="LoadAsync" />
+<EFPager TItem="Entity" Model="model" OnChanged="LoadAsync" />
+
+<EFTable @ref="table" TItem="Entity"
+         Model="model" OnStateChanged="Refresh"
+         Include="IncludeShelf"
+         BeforeEdit="LoadShelves"
+         Fields="fields"
+         FormTitle="Stok kaydı işlemi">
+    <RowActions Context="stockItem">
+        @if (!string.IsNullOrWhiteSpace(stockItem.ImagePath))
+        {
+            <img src="@stockItem.ImagePath" alt="@LJ["Stok kaydı resmi"]" width="36" height="36" style="object-fit:cover" />
+        }
+        <button type="button" class="btn btn-sm btn-outline-primary"
+                title="@LJ["Resim ekle"]" aria-label="@LJ["Resim ekle"]"
+                disabled="@model.IsBusy" @onclick="() => OpenImageAsync(stockItem)">
+            🖼️ @LJ["Resim ekle"]
+        </button>
+    </RowActions>
+</EFTable>
+
+@code
+{
+    private static readonly EFColumn<Entity>[] columns =
+    [
+        new(nameof(Entity.Id), "Id"),
+        new(nameof(Entity.Name), "Ürün adı", Editable: true),
+        new(nameof(Entity.Sku), "Stok kodu", Editable: true),
+        new(nameof(Entity.CountStatus), "Sayım durumu", Editable: true, Filterable: false,
+            Display: stockItem => stockItem.CountStatus.ToEnum<CountStatus>().DisplayText(), LocalizeDisplay: true),
+        new(nameof(Entity.ShelfId), "Depo rafı Id", Editable: true),
+        new(nameof(Entity.Quantity), "Mevcut miktar", Editable: true, Filterable: false),
+        new(nameof(Entity.CountedQuantity), "Sayılan miktar", Editable: true, Filterable: false),
+        new(nameof(Entity.MinimumQuantity), "Kritik stok sınırı", Editable: true, Filterable: false),
+        new("Shelf.Name", "Depo rafı"),
+        new(nameof(Entity.CreatedBy), "Oluşturan"),
+        new(nameof(Entity.CreatedDateTime), "Oluşturulma zamanı", Filterable: false)
+    ];
+
+    private readonly EFModel<Entity> model = new() { Columns = columns };
+    private readonly FieldDefinition[] fields =
+    [
+        new(nameof(Entity.Name), "Ürün adı"),
+        new(nameof(Entity.Sku), "Stok kodu"),
+        new(nameof(Entity.CountStatus), "Sayım durumu", Options: Enum.GetValues<CountStatus>()
+            .Select(value => new FieldOption(value.ToInt().ToString(), value.DisplaySymbolText())).ToArray()),
+        new(nameof(Entity.ShelfId), "Depo rafı", Options: []),
+        new(nameof(Entity.Quantity), "Mevcut miktar", Filterable: false),
+        new(nameof(Entity.CountedQuantity), "Sayılan miktar", Filterable: false),
+        new(nameof(Entity.MinimumQuantity), "Kritik stok sınırı", Filterable: false)
+    ];
+
+    private Shelf[] shelves = [];
+    private EFTable<Entity>? table;
+
+    private static IQueryable<Entity> IncludeShelf(IQueryable<Entity> query)
+        => query.Include(stockItem => stockItem.Shelf);
+
+    private async Task LoadShelves()
+    {
+        await using var db = await Factory.CreateDbContextAsync();
+        shelves = await db.Shelves.AsNoTracking()
+            .OrderBy(item => item.Name).ThenBy(item => item.Id).ToArrayAsync();
+        fields[3] = fields[3] with
+        {
+            Options = shelves.Select(item => new FieldOption(item.Id.ToString(), item.ToString())).ToArray()
+        };
+    }
+
+    private Task LoadAsync() => table?.ReloadAsync() ?? Task.CompletedTask;
+
+    private void Refresh() => StateHasChanged();
+
+    private async Task OpenImageAsync(Entity stockItem)
+    {
+        if (model.IsBusy || stockItem.Id <= 0) return;
+        var result = await Modal.Show<StockItems_ImageUpload>(
+            new ModalOptions { Title = "Stok kaydı resmi", ShowFooter = false },
+            new() { [nameof(StockItems_ImageUpload.StockItem)] = stockItem });
+        if (result.Confirmed)
+        {
+            await LogService.WriteAsync("Resim", $"Stok kaydı id={stockItem.Id}; {result.Value}", category: "StokKayitlari_Loglar");
+            await LoadAsync();
+        }
+    }
+}

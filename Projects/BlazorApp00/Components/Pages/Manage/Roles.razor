@@ -5,11 +5,11 @@
 @if (message is not null)
 {
     <div class="alert @(failed ? "alert-danger" : "alert-success")"
-         role="status">@message</div>
+         role="status">@LJ[message]</div>
 }
 <fieldset disabled="@busy">
     <label for="role-name"
-           class="form-label">RoleName</label>
+           class="form-label">@LJ["RoleName"]</label>
     <div class="d-flex gap-2 mb-3">
         <input id="role-name"
                class="form-control"
@@ -23,7 +23,7 @@
         {
             <button class="btn btn-outline-secondary"
                     @onclick="Clear">
-                Cancel
+                @LJ["Cancel"]
             </button>
         }
     </div>
@@ -31,10 +31,10 @@
         <thead>
             <tr>
                 <th>
-                    Role
+                    @LJ["Role"]
                 </th>
                 <th>
-                    Actions
+                    @LJ["Actions"]
                 </th>
             </tr>
         </thead>
@@ -48,14 +48,14 @@
                     <td class="text-end">
                         @if (deleteId == role.Id)
                         {
-                            <span>Delete this role?</span>
+                            <span>@LJ["Delete this role?"]</span>
                             <button class="btn btn-sm btn-danger"
                                     @onclick="() => DeleteAsync(role.Id)">
-                                Yes
+                                @LJ["Yes"]
                             </button>
                             <button class="btn btn-sm btn-outline-secondary"
                                     @onclick="() => deleteId = null">
-                                No
+                                @LJ["No"]
                             </button>
                         }
                         else
@@ -63,12 +63,12 @@
                             <button class="btn btn-sm btn-outline-warning"
                                     disabled="@(role.Name == SystemAdminRole)"
                                     @onclick="() => Edit(role)">
-                                Edit
+                                @LJ["Edit"]
                             </button>
                             <button class="btn btn-sm btn-outline-danger"
                                     disabled="@(role.Name == SystemAdminRole)"
                                     @onclick="() => deleteId = role.Id">
-                                Delete
+                                @LJ["Delete"]
                             </button>
                         }
                     </td>
@@ -80,7 +80,7 @@
 <button class="btn btn-outline-secondary"
         disabled="@busy"
         @onclick="() => modal.Close()">
-    Close
+    @LJ["Close"]
 </button>
 
 @code

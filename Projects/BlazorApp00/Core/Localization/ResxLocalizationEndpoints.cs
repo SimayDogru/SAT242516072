@@ -7,7 +7,8 @@ public static class ResxLocalizationEndpoints
 {
     public static void MapResxLanguageEndpoint(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapPost("/culture/resx", async (HttpContext context, ResxLanguageCatalog languages, IAntiforgery antiforgery) =>
+        endpoints.MapPost("/culture/resx", async (HttpContext context, ResxLanguageCatalog languages,
+            ResxCultureCookieOptions cookie, IAntiforgery antiforgery) =>
         {
             try { await antiforgery.ValidateRequestAsync(context); }
             catch (AntiforgeryValidationException) { return Results.BadRequest("The request could not be verified."); }
@@ -18,7 +19,7 @@ public static class ResxLocalizationEndpoints
             if (!returnUrl.StartsWith('/') || returnUrl.Length > 1 && returnUrl[1] is '/' or '\\' || returnUrl.Any(char.IsControl))
                 return Results.BadRequest("The return URL must be local.");
 
-            context.Response.Cookies.Append(CookieRequestCultureProvider.DefaultCookieName,
+            context.Response.Cookies.Append(cookie.Name,
                 CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(code)), new CookieOptions
                 {
                     HttpOnly = true,

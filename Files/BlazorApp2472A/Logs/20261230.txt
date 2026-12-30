@@ -1,0 +1,4 @@
+﻿Timestamp,Level,Category,Operation,Message
+"2026-12-30T11:26:38.9797514Z","Information","Raflar_API","Insert","Kullanıcı: sa | Raf id=0; name=akaakka"
+"2026-12-30T11:32:57.2611973Z","Information","StokKayitlari_API","Insert","Kullanıcı: sa | Stock item id=0; name=aaaa; code=1222"
+"2026-12-30T11:33:16.1141992Z","Information","StokKayitlari_API","Insert","Kullanıcı: sa | Stock item id=0; name=a; code=a"

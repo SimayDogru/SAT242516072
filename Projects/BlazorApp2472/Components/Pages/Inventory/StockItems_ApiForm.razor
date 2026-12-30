@@ -1,0 +1,118 @@
+@using ApiServices
+@using FieldDefinitions
+@using Entity = Entities.StockItem
+
+@inject StockItemApiService Api
+@inject ModalService Modal
+@inject Logging.LogService LogService
+
+@if (message is not null)
+{
+    <p class="text-danger"
+       role="alert">@LJ[message]</p>
+}
+
+@if (ready)
+{
+    <XForm TItem="Entity"
+           Item="stockItem"
+           Fields="Fields"
+           Operation="Operation"
+           IsBusy="busy"
+           OnSave="SaveAsync"
+           OnClose="CloseAsync" />
+}
+else
+{
+    <button type="button"
+            class="btn btn-secondary"
+            disabled="@busy"
+            @onclick="CloseAsync">
+        @LJ["Kapat"]
+    </button>
+}
+
+@code
+{
+    #region Parametreler
+
+    [Parameter]
+    public int StockItemId { get; set; }
+
+    [Parameter]
+    public Operation Operation { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<FieldDefinition> Fields { get; set; } = [];
+
+    #endregion
+
+    #region Form durumu
+
+    private Entity stockItem = new();
+
+    private bool busy;
+
+    private bool ready;
+
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        busy = true;
+        try
+        {
+            // Güncelleme ve silmede tek stok kaydı API üzerinden yeniden okunur.
+            if (Operation != Operation.Insert)
+            {
+                stockItem = await Api.GetAsync(StockItemId);
+            }
+
+            ready = true;
+        }
+        catch (Exception ex)
+        {
+            message = ex.Message;
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    #endregion
+
+    #region Kaydetme ve kapatma
+
+    private async Task SaveAsync(Entity entity)
+    {
+        if (busy)
+        {
+            return;
+        }
+
+        busy = true;
+        message = null;
+        try
+        {
+            var result = await Api.SaveAsync(entity, Operation);
+            await LogService.WriteAsync(Operation.ToString(),
+                $"Stock item id={entity.Id}; name={entity.Name}; code={entity.Sku}",
+                category: "StokKayitlari_API");
+            await Modal.Close(true, result.Message);
+        }
+        catch (Exception ex)
+        {
+            message = ex.Message;
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private Task CloseAsync() => busy ? Task.CompletedTask : Modal.Close();
+
+    #endregion
+
+}

@@ -1,5 +1,6 @@
 @implements IDisposable
 @inject NavigationManager navigation
+@inject JsonLocalizer Texts
 
 <div class="d-flex align-items-center gap-3 overflow-hidden">
     <AuthorizeView>
@@ -17,13 +18,13 @@
                        value="@CurrentUrl" />
                 <button type="submit"
                         class="btn btn-sm btn-outline-secondary">
-                    Logout
+                    @Texts["Logout"]
                 </button>
             </form>
         </Authorized>
         <NotAuthorized>
             <a class="btn btn-sm btn-outline-primary"
-               href="Account/Login">Login</a>
+               href="Account/Login">@Texts["Login"]</a>
         </NotAuthorized>
     </AuthorizeView>
 </div>

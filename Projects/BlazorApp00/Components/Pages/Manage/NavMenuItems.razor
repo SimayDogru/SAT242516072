@@ -10,23 +10,23 @@
 @if (message is not null)
 {
     <div class="alert @(failed ? "alert-danger" : "alert-success")"
-         role="status">@message</div>
+         role="status">@LJ[message]</div>
 }
 
 <fieldset disabled="@busy">
     <div class="d-flex flex-wrap gap-2 mb-3">
         <button class="btn btn-success"
                 @onclick="() => EditAsync()">
-            NewMenu
+            @LJ["NewMenu"]
         </button>
         <button class="btn btn-outline-info"
                 @onclick="LoadAsync">
-            Refresh
+            @LJ["Refresh"]
         </button>
         <button class="btn btn-primary"
                 @onclick="SaveAsync"
                 disabled="@(!loaded)">
-            SaveAll
+            @LJ["SaveAll"]
         </button>
     </div>
 
@@ -35,25 +35,25 @@
             <thead>
                 <tr>
                     <th>
-                        Order
+                        @LJ["Order"]
                     </th>
                     <th>
-                        Group
+                        @LJ["Group"]
                     </th>
                     <th>
-                        Menu
+                        @LJ["Menu"]
                     </th>
                     <th>
-                        URL
+                        @LJ["URL"]
                     </th>
                     <th>
-                        Permissions
+                        @LJ["Permissions"]
                     </th>
                     <th>
-                        Visible
+                        @LJ["Visible"]
                     </th>
                     <th>
-                        Actions
+                        @LJ["Actions"]
                     </th>
                 </tr>
             </thead>
@@ -69,26 +69,26 @@
                         </td>
                         <td>
                             <span class="badge border text-dark"
-                                  style="border-left: 6px solid @item.Color !important">@item.Icon @item.Text</span>
+                                  style="border-left: 6px solid @item.Color !important">@item.Icon @LJ[item.Text]</span>
                         </td>
                         <td>
                             /@item.Url
                         </td>
                         <td>
-                            @(item.AllowAnonymous ? "Everyone" : item.Roles.Length == 0 ? "SignedInUsers" : string.Join(", ", item.Roles))
+                            @(item.AllowAnonymous ? LJ["Everyone"].Value : item.Roles.Length == 0 ? LJ["SignedInUsers"].Value : string.Join(", ", item.Roles))
                         </td>
                         <td>
-                            @(item.ShowInMenu ? "Yes" : "No")
+                            @(item.ShowInMenu ? LJ["Yes"].Value : LJ["No"].Value)
                         </td>
                         <td class="text-nowrap">
                             <button class="btn btn-sm btn-outline-warning"
                                     @onclick="() => EditAsync(item)">
-                                Edit
+                                @LJ["Edit"]
                             </button>
                             <button class="btn btn-sm btn-outline-danger"
                                     disabled="@NavMenuService.IsManagementUrl(item.Url)"
                                     @onclick="() => RemoveAsync(item)">
-                                Delete
+                                @LJ["Delete"]
                             </button>
                         </td>
                     </tr>
@@ -136,7 +136,7 @@
         var result = await modal.Show<NavMenuForm>(
             new()
             {
-                Title = item is null ? "NewMenu" : $"EditMenu: {item.Text}",
+                Title = item is null ? "NewMenu" : LJ["EditMenu: {0}", item.Text].Value,
                 ShowFooter = false
             },
             new()
@@ -158,7 +158,7 @@
     {
         if ((await modal.Show(new ModalOptions
         {
-            Message = $"Delete menu item '{item.Text}'?",
+            Message = LJ["Delete menu item '{0}'?", item.Text].Value,
             Type = ModalType.Confirm,
             Title = "DeleteMenu",
             OkText = "Delete",

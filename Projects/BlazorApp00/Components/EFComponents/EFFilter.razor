@@ -2,15 +2,15 @@
 @using EFClasses
 
 <fieldset disabled="@Model.IsBusy">
-    <legend>Filtre</legend>
-    <select aria-label="Filtre alanı" @bind="Model.FilterProperty">
+    <legend>@LJ["Filtre"]</legend>
+    <select aria-label="@LJ["Filtre alanı"]" @bind="Model.FilterProperty">
         @foreach (var column in Model.Columns.Where(column => column.Filterable))
         {
-            <option value="@column.Property">@column.Title</option>
+            <option value="@column.Property">@LJ[column.Title]</option>
         }
     </select>
-    <input aria-label="Filtre değeri" @bind="Model.FilterValue" />
-    <button type="button" @onclick="FilterAsync">Listele</button>
+    <input aria-label="@LJ["Filtre değeri"]" @bind="Model.FilterValue" />
+    <button type="button" @onclick="FilterAsync">@LJ["Listele"]</button>
 </fieldset>
 
 @code

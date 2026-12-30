@@ -12,7 +12,7 @@
                         class="btn btn-outline-@UIAction.New.Color()"
                         @onclick="AddRow"
                         disabled="@Model.IsBusy">
-                    @UIAction.New.DisplaySymbolText()
+                    @UIAction.New.DisplaySymbolText(LJ)
                 </button>
             }
             @* İşlem mesajı *@
@@ -21,7 +21,7 @@
                 <div class="alert @(Model.IsError ? "alert-danger" : "alert-info") flex-grow-1 text-center text-break mb-0 py-2"
                      style="min-width: 0"
                      role="status">
-                    @Model.Message
+                    @LJ[Model.Message]
                 </div>
             }
             @* Değişiklikleri kaydetme *@
@@ -31,7 +31,7 @@
                         class="btn btn-lg btn-@UIAction.Save.Color() ms-auto"
                         @onclick="SaveAsync"
                         disabled="@(Model.IsBusy || !Model.HasChanges)">
-                    @UIAction.Save.DisplaySymbolText()
+                    @UIAction.Save.DisplaySymbolText(LJ)
                 </button>
             }
         </div>
@@ -49,21 +49,21 @@
                         <span class="d-inline-flex gap-1">
                             <button type="button"
                                     class="btn btn-sm border-0 btn-outline-@Operation.Update.Color()"
-                                    title="@Operation.Update.DisplayText()"
+                                    title="@Operation.Update.DisplayText(LJ)"
                                     @onclick="() => SetSelectedOperation(Operation.Update)"
                                     disabled="@(Model.IsBusy || !Model.HasSelectedExisting)">
                                 @Operation.Update.Symbol()
                             </button>
                             <button type="button"
                                     class="btn btn-sm border-0 btn-outline-@Operation.Delete.Color()"
-                                    title="@Operation.Delete.DisplayText()"
+                                    title="@Operation.Delete.DisplayText(LJ)"
                                     @onclick="() => SetSelectedOperation(Operation.Delete)"
                                     disabled="@(Model.IsBusy || !Model.HasSelectedExisting)">
                                 @Operation.Delete.Symbol()
                             </button>
                             <button type="button"
                                     class="btn btn-sm border-0 btn-outline-@UIAction.Cancel.Color()"
-                                    title="@UIAction.Cancel.DisplayText()"
+                                    title="@UIAction.Cancel.DisplayText(LJ)"
                                     @onclick="CancelSelected"
                                     disabled="@(Model.IsBusy || !Model.HasSelection)">
                                 @UIAction.Cancel.Symbol()
@@ -79,19 +79,19 @@
                         <span class="btn-group btn-group-sm">
                             <button type="button"
                                     class="btn btn-outline-secondary"
-                                    title="@UIAction.SelectAll.DisplayText()"
+                                    title="@UIAction.SelectAll.DisplayText(LJ)"
                                     @onclick="() => SelectRows(true)">
                                 @UIAction.SelectAll.Symbol()
                             </button>
                             <button type="button"
                                     class="btn btn-outline-secondary"
-                                    title="@UIAction.ClearSelection.DisplayText()"
+                                    title="@UIAction.ClearSelection.DisplayText(LJ)"
                                     @onclick="() => SelectRows(false)">
                                 @UIAction.ClearSelection.Symbol()
                             </button>
                             <button type="button"
                                     class="btn btn-outline-secondary"
-                                    title="@UIAction.InvertSelection.DisplayText()"
+                                    title="@UIAction.InvertSelection.DisplayText(LJ)"
                                     @onclick="InvertSelection">
                                 @UIAction.InvertSelection.Symbol()
                             </button>
@@ -102,13 +102,13 @@
                 @foreach (var property in Columns)
                 {
                     <th>
-                        @ColumnLabel(property)
+                        @LJ[ColumnLabel(property)]
                     </th>
                 }
                 @if (RowActions is not null)
                 {
                     <th class="text-nowrap">
-                        @RowActionsTitle
+                        @LJ[RowActionsTitle]
                     </th>
                 }
 
@@ -121,7 +121,7 @@
                                 class="btn border-0 btn-outline-@UIAction.New.Color()"
                                 @onclick="NewAsync"
                                 disabled="@Model.IsBusy">
-                            @UIAction.New.DisplaySymbolText()
+                            @UIAction.New.DisplaySymbolText(LJ)
                         </button>
                     </th>
                 }
@@ -142,14 +142,14 @@
                                 {
                                     <button type="button"
                                             class="@ButtonClass(Operation.Update, row.Operation == Operation.Update)"
-                                            title="@Operation.Update.DisplayText()"
+                                            title="@Operation.Update.DisplayText(LJ)"
                                             @onclick="() => ToggleOperation(row, Operation.Update)"
                                             disabled="@Model.IsBusy">
                                         @Operation.Update.Symbol()
                                     </button>
                                     <button type="button"
                                             class="@ButtonClass(Operation.Delete, row.Operation == Operation.Delete)"
-                                            title="@Operation.Delete.DisplayText()"
+                                            title="@Operation.Delete.DisplayText(LJ)"
                                             @onclick="() => ToggleOperation(row, Operation.Delete)"
                                             disabled="@Model.IsBusy">
                                         @Operation.Delete.Symbol()
@@ -159,7 +159,7 @@
                                 {
                                     <button type="button"
                                             class="btn btn-sm border-0 btn-outline-@UIAction.Cancel.Color()"
-                                            title="@UIAction.Cancel.DisplayText()"
+                                            title="@UIAction.Cancel.DisplayText(LJ)"
                                             @onclick="() => Cancel(row)"
                                             disabled="@Model.IsBusy">
                                         @UIAction.Cancel.Symbol()
@@ -180,7 +180,7 @@
                             @if (row.Operation.HasValue)
                             {
                                 <span class="ms-2"
-                                      title="@row.Operation.Value.DisplayText()">
+                                      title="@row.Operation.Value.DisplayText(LJ)">
                                     @row.Operation.Value.Symbol()
                                 </span>
                             }
@@ -193,7 +193,7 @@
                             @if (IsImage(property))
                             {
                                 <img src="@ImageUrl(row.Item, property)"
-                                     alt="@ColumnLabel(property)"
+                                     alt="@LJ[ColumnLabel(property)]"
                                      width="80"
                                      height="80"
                                      style="object-fit:contain"
@@ -217,7 +217,7 @@
                                         {
                                             <option value="@option.Value"
                                                     selected="@(option.Value == PropertyInput.InputValue(row.Item, property))">
-                                                @option.Label
+                                                @LJ[option.Label]
                                             </option>
                                         }
                                     </select>
@@ -260,7 +260,7 @@
                                 {
                                     <button type="button"
                                             class="btn border-0 btn-outline-@UIAction.Cancel.Color()"
-                                            title="@UIAction.Cancel.DisplayText()"
+                                            title="@UIAction.Cancel.DisplayText(LJ)"
                                             @onclick="() => Cancel(row)"
                                             disabled="@Model.IsBusy">
                                         @UIAction.Cancel.Symbol()
@@ -268,14 +268,14 @@
                                 }
                                 <button type="button"
                                         class="btn border-0 btn-outline-@Operation.Update.Color()"
-                                        title="Formda güncelle"
+                                        title="@LJ["Formda güncelle"]"
                                         @onclick="() => OnUpdate.InvokeAsync(row.Item)"
                                         disabled="@(Model.IsBusy || row.Original is null || !OnUpdate.HasDelegate)">
                                     @Operation.Update.Symbol()
                                 </button>
                                 <button type="button"
                                         class="btn border-0 btn-outline-@Operation.Delete.Color()"
-                                        title="Formda sil"
+                                        title="@LJ["Formda sil"]"
                                         @onclick="() => OnDelete.InvokeAsync(row.Item)"
                                         disabled="@(Model.IsBusy || row.Original is null || !OnDelete.HasDelegate)">
                                     @Operation.Delete.Symbol()

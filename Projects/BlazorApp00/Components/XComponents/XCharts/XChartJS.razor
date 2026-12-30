@@ -6,25 +6,25 @@
 <figure class="m-0">
     @if (!string.IsNullOrWhiteSpace(Title))
     {
-        <figcaption class="h5 mb-3">@Title</figcaption>
+        <figcaption class="h5 mb-3">@LJ[Title]</figcaption>
     }
     @if (Series.Count == 0)
     {
-        <p role="status">Gösterilecek veri yok.</p>
+        <p role="status">@LJ["Gösterilecek veri yok."]</p>
     }
     else if (Type == ChartType.Pie && Series.Count != 1)
     {
-        <p role="alert">Bir pasta grafiğine tek seri gönderin.</p>
+        <p role="alert">@LJ["Bir pasta grafiğine tek seri gönderin."]</p>
     }
     else
     {
         <div style="position:relative;height:360px;min-width:0">
-            <canvas @ref="canvas" id="@id" role="img" aria-label="@Title"></canvas>
+            <canvas @ref="canvas" id="@id" role="img" aria-label="@LJ[Title]"></canvas>
         </div>
     }
     @if (error is not null)
     {
-        <p class="text-danger" role="alert">@error</p>
+        <p class="text-danger" role="alert">@LJ[error]</p>
     }
 </figure>
 

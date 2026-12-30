@@ -1,0 +1,14 @@
+@using Entities
+@using FileStorage
+@inject StockItemImageService Images
+
+<XEntityImageUpload TItem="StockItem"
+                    Item="StockItem"
+                    Images="Images"
+                    Caption="@($"{StockItem.Id} - {StockItem.Name} {StockItem.Sku}")" />
+
+@code
+{
+    [Parameter, EditorRequired]
+    public StockItem StockItem { get; set; } = default!;
+}

@@ -1,0 +1,215 @@
+@typeparam TItem where TItem : class, IBaseEntity, new()
+@using DbContexts
+@using Entities
+@using EFClasses
+@using Enums
+@using Extensions
+@using FieldDefinitions
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<XDbContext> Factory
+@inject ModalService Modal
+@inject Logging.LogService LogService
+
+<div class="d-flex justify-content-end my-2">
+    <button type="button" class="btn btn-primary" @onclick="() => Open(Operation.Insert)" disabled="@Model.IsBusy">@LJ["Yeni"]</button>
+</div>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-info" role="status">@LJ[Model.Message]</div>
+}
+
+@if (operation.HasValue && Fields is null && EditFields is not null)
+{
+    <EditForm Model="current" OnSubmit="Save" class="card card-body mb-3">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger" />
+        <p class="text-muted">Id: @current.Id</p>
+        <fieldset disabled="@(Model.IsBusy || operation == Operation.Delete)">
+            @EditFields(current)
+        </fieldset>
+        <div>
+            <button type="submit" class="btn btn-primary" disabled="@Model.IsBusy">@(operation == Operation.Delete ? LJ["Sil"].Value : LJ["Kaydet"].Value)</button>
+            <button type="button" class="btn btn-outline-secondary" @onclick="Cancel" disabled="@Model.IsBusy">@LJ["Vazgeç"]</button>
+        </div>
+    </EditForm>
+}
+
+<div class="table-responsive">
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            @foreach (var column in Columns)
+            {
+                <th>@LJ[column.Title]</th>
+            }
+            <th>@LJ["İşlemler"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr @key="item.Id">
+                @foreach (var column in Columns)
+                {
+                    <td>@(column.LocalizeDisplay ? LJ[column.Text(item)].Value : column.Text(item))</td>
+                }
+                <td class="text-nowrap">
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                    <button class="btn btn-sm btn-outline-primary" @onclick="() => Open(Operation.Update, item.Id)" disabled="@Model.IsBusy">@LJ["Güncelle"]</button>
+                    <button class="btn btn-sm btn-outline-danger" @onclick="() => Open(Operation.Delete, item.Id)" disabled="@Model.IsBusy">@LJ["Sil"]</button>
+                    @if (RowActions is not null)
+                    {
+                        @RowActions(item)
+                    }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+
+@code
+{
+    [Parameter, EditorRequired] public EFModel<TItem> Model { get; set; } = default!;
+    [Parameter] public EventCallback OnStateChanged { get; set; }
+    private IReadOnlyList<EFColumn<TItem>> Columns => Model.Columns;
+    [Parameter] public RenderFragment<TItem>? EditFields { get; set; }
+    [Parameter] public IReadOnlyList<FieldDefinition>? Fields { get; set; }
+    [Parameter] public string FormTitle { get; set; } = "";
+    [Parameter] public RenderFragment<TItem>? RowActions { get; set; }
+    [Parameter] public Func<IQueryable<TItem>, IQueryable<TItem>>? Include { get; set; }
+    [Parameter] public EventCallback BeforeEdit { get; set; }
+
+    private TItem current = new();
+    private Operation? operation;
+
+    protected override void OnInitialized() => Model.FilterProperty = Columns.First(column => column.Filterable).Property;
+
+    protected override Task OnAfterRenderAsync(bool firstRender) => firstRender ? Initialize() : Task.CompletedTask;
+
+    private async Task Initialize()
+    {
+        await ReloadAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void Cancel() { operation = null; current = new(); }
+
+    public async Task ReloadAsync()
+    {
+        if (Model.IsBusy) return;
+        Model.IsBusy = true;
+        await OnStateChanged.InvokeAsync();
+        Model.Message = null;
+        Cancel();
+        try { await Read(); }
+        catch (Exception) { Model.Message = "Kayıtlar okunamadı. Filtreyi ve bağlantıyı kontrol edin."; }
+        finally { Model.IsBusy = false; await OnStateChanged.InvokeAsync(); }
+    }
+
+    private async Task Read()
+    {
+        await using var db = await Factory.CreateDbContextAsync();
+        IQueryable<TItem> query = db.Set<TItem>().AsNoTracking();
+        if (Include is not null) query = Include(query);
+        query = EFQuery.Filter(query, Columns.Single(column => column.Property == Model.FilterProperty), Model.FilterValue);
+        Model.TotalCount = await query.CountAsync();
+        Model.TotalPages = Math.Max(1, (int)Math.Ceiling(Model.TotalCount / (double)Model.PageSize));
+        Model.PageNumber = Math.Clamp(Model.PageNumber, 1, Model.TotalPages);
+        Model.Items = await EFQuery.Sort(query, Columns.Single(column => column.Property == Model.SortProperty), Model.Descending)
+            .Skip((Model.PageNumber - 1) * Model.PageSize).Take(Model.PageSize).ToArrayAsync();
+    }
+
+    private async Task Open(Operation action, int id = 0)
+    {
+        if (Model.IsBusy) return;
+        operation = null;
+        Model.IsBusy = true;
+        await OnStateChanged.InvokeAsync();
+        Model.Message = null;
+        try
+        {
+            await BeforeEdit.InvokeAsync();
+            await using var db = await Factory.CreateDbContextAsync();
+            current = action == Operation.Insert ? new() : await db.Set<TItem>().AsNoTracking().SingleAsync(item => item.Id == id);
+            operation = action;
+        }
+        catch (Exception) { Model.Message = "Kayıt açılamadı. Listeyi yenileyin."; }
+        finally { Model.IsBusy = false; await OnStateChanged.InvokeAsync(); }
+
+        if (operation != action || Fields is null) return;
+        var result = await Modal.Show<XForm<TItem>>(
+            new ModalOptions
+            {
+                Title = string.IsNullOrWhiteSpace(FormTitle) ? typeof(TItem).Name : FormTitle,
+                ShowFooter = false
+            },
+            new()
+            {
+                [nameof(XForm<TItem>.Item)] = current,
+                [nameof(XForm<TItem>.Fields)] = Fields,
+                [nameof(XForm<TItem>.Operation)] = action,
+                [nameof(XForm<TItem>.IsBusy)] = Model.IsBusy,
+                [nameof(XForm<TItem>.OnSave)] = EventCallback.Factory.Create<TItem>(this, entity => Modal.Close(true, entity)),
+                [nameof(XForm<TItem>.OnClose)] = EventCallback.Factory.Create(this, () => Modal.Close())
+            });
+        if (!result.Confirmed || result.Value is not TItem submitted)
+        {
+            Cancel();
+            return;
+        }
+
+        await PersistAsync(action, submitted);
+    }
+
+    private async Task Save(EditContext context)
+    {
+        if (Model.IsBusy || !operation.HasValue || operation != Operation.Delete && !context.Validate()) return;
+        await PersistAsync(operation.Value, current);
+    }
+
+    private async Task PersistAsync(Operation completedOperation, TItem submitted)
+    {
+        if (Model.IsBusy) return;
+        Model.IsBusy = true;
+        await OnStateChanged.InvokeAsync();
+        Model.Message = null;
+        var saved = false;
+        try
+        {
+            await using var db = await Factory.CreateDbContextAsync();
+            var entity = completedOperation == Operation.Insert ? new TItem() : await db.Set<TItem>().SingleAsync(item => item.Id == submitted.Id);
+            if (completedOperation == Operation.Delete)
+                db.Remove(entity);
+            else
+            {
+                EFQuery.CopyEditableValues(entity, submitted, Columns);
+                if (completedOperation == Operation.Insert) db.Add(entity);
+            }
+            await db.SaveChangesAsync();
+            saved = true;
+            var label = entity.GetType().GetProperty("Name")?.GetValue(entity)
+                ?? entity.GetType().GetProperty("Name")?.GetValue(entity);
+            var category = typeof(TItem).Name switch
+            {
+                "StockItem" => "EF_StokKayitlari",
+                "Shelf" => "EF_Raflar",
+                _ => "EF_" + typeof(TItem).Name
+            };
+            await LogService.WriteAsync(completedOperation.ToString(),
+                $"{(typeof(TItem).Name == "StockItem" ? "Stok kaydı" : typeof(TItem).Name == "Shelf" ? "Raf" : typeof(TItem).Name)} id={entity.Id}; value={label}",
+                category: category);
+            Cancel();
+            await Read();
+            Model.Message = "Kayıt işlemi tamamlandı.";
+        }
+        catch (Exception)
+        {
+            Model.Message = saved ? "Kayıt tamamlandı; liste yenilenemedi." : "Kayıt yapılamadı. Alanları ve bağlantıyı kontrol edin.";
+        }
+        finally { Model.IsBusy = false; await OnStateChanged.InvokeAsync(); }
+    }
+}

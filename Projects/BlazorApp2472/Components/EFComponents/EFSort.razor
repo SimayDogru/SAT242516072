@@ -1,0 +1,36 @@
+@typeparam TItem
+@using EFClasses
+
+<fieldset class="card card-body mb-3" disabled="@Model.IsBusy">
+    <legend class="fs-6 fw-semibold mb-2">@LJ["Sıralama"]</legend>
+    <div class="row g-2 align-items-end">
+        <label class="col-12 col-md-8">
+            <span class="form-label">@LJ["Sıralama"]</span>
+            <select class="form-select" @bind="Model.SortProperty" @bind:after="SortAsync">
+                @foreach (var column in Model.Columns)
+                {
+                    <option value="@column.Property">@LJ[column.Title]</option>
+                }
+            </select>
+        </label>
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="ef-sort-direction">@LJ["Sıralama yönü"]</label>
+            <select id="ef-sort-direction" class="form-select" @bind="Model.Descending" @bind:after="SortAsync">
+                <option value="false">@LJ["Artan"]</option>
+                <option value="true">@LJ["Azalan"]</option>
+            </select>
+        </div>
+    </div>
+</fieldset>
+
+@code
+{
+    [Parameter, EditorRequired] public EFModel<TItem> Model { get; set; } = default!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private Task SortAsync()
+    {
+        Model.PageNumber = 1;
+        return OnChanged.InvokeAsync();
+    }
+}

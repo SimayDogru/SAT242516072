@@ -1,0 +1,170 @@
+@page "/stock-items-upload"
+@attribute [NavMenuAuthorize("stock-items-upload")]
+
+@* Sayfa başlığı *@
+<XPageTitle Title="Stok kayıtları - Resim yükleme"
+            Subtitle="@($"Son yükleme: {(lastLoadMilliseconds ?? 0):F2} ms")" />
+
+@* Listeleme: filtreleme, sıralama ve sayfalama *@
+<XFilter TItem="Entity"
+         Model="dbModel"
+         Fields="fields"
+         OnChanged="LoadAsync" />
+
+<XSort TItem="Entity"
+       Model="dbModel"
+       Fields="fields"
+       OnChanged="LoadAsync" />
+
+<XPager TItem="Entity"
+        Model="dbModel"
+        OnChanged="LoadAsync" />
+
+@* Kayıt listesi ve tablo işlemleri *@
+<XTable TItem="Entity"
+        Model="dbModel"
+        Fields="fields"
+        ShowSelection="true"
+        ShowFormActions="true"
+        ShowInlineActions="true"
+        OnNew="() => OpenFormAsync(Operation.Insert)"
+        OnUpdate="item => OpenFormAsync(Operation.Update, item)"
+        OnDelete="item => OpenFormAsync(Operation.Delete, item)"
+        OnSave="() => dbProvider.SetItemsAsync(dbModel)"
+        RowActionsTitle="Resim seç">
+    <RowActions Context="stockItem">
+        <button type="button"
+                class="btn btn-sm btn-outline-primary"
+                title="@LJ["Resim yükle / seç"]"
+                aria-label="@LJ["Resim yükle veya seç"]"
+                disabled="@(dbModel.IsBusy || dbModel.HasChanges || stockItem.Id <= 0)"
+                @onclick="() => OpenImageAsync(stockItem)">
+            <span aria-hidden="true">🖼️</span>
+        </button>
+    </RowActions>
+</XTable>
+
+@using System.Diagnostics
+@using BlazorApp2472.Components.XComponents
+@using DbModels
+@using DbProviders
+@using Helpers
+@using Entities
+@using Entity=Entities.StockItem
+@using Enums
+@using Extensions
+@using FieldDefinitions
+
+@inject ModalService Modal
+@inject IDbProvider<Entity> dbProvider
+@inject IDbProvider<Shelf> shelfProvider
+
+@code
+{
+    #region Alan tanımları
+
+    private readonly DbModel<Entity> dbModel = new();
+
+    private readonly DbModel<Shelf> shelfModel = new();
+
+    private readonly FieldDefinition[] fields =
+    [
+        new(nameof(Entity.Id), "Id", "2-7,12,18-24,36"),
+        new(nameof(Entity.Name), "Ürün adı", "matkap,kablo"),
+        new(nameof(Entity.Sku), "Stok kodu", "STK-1001,STK-1002"),
+        new(
+            nameof(Entity.CountStatus),
+            "Sayım durumu",
+            Options: Enum.GetValues<CountStatus>()
+                .Select(status => new FieldOption(
+                    status.ToInt().ToString(),
+                    status.DisplaySymbolText()))
+                .ToArray()),
+        new(nameof(Entity.ShelfId), "Depo rafı", Options: []),
+        new(nameof(Entity.Quantity), "Mevcut miktar", Filterable: false),
+        new(nameof(Entity.CountedQuantity), "Sayılan miktar", Filterable: false),
+        new(nameof(Entity.MinimumQuantity), "Kritik stok sınırı", Filterable: false)
+    ];
+
+    #endregion
+
+    #region Veri yükleme
+
+    private double? lastLoadMilliseconds;
+
+    protected override async Task OnInitializedAsync()
+    {
+        form = new XFormHelper<Entity>(dbModel);
+        dbModel.GetProcedure = "Warehouse.Sp_Get_StockItems";
+        dbModel.SetProcedure = "Warehouse.Sp_Set_StockItems";
+        await LoadAsync();
+        await LoadShelvesAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        form.Close();
+        var stopwatch = Stopwatch.StartNew();
+        try
+        {
+            await dbProvider.GetItemsAsync(dbModel);
+        }
+        finally
+        {
+            stopwatch.Stop();
+            lastLoadMilliseconds = stopwatch.Elapsed.TotalMilliseconds;
+        }
+    }
+
+    private async Task LoadShelvesAsync()
+    {
+        shelfModel.GetProcedure = "Warehouse.Sp_Get_Shelves";
+        shelfModel.Pagination.PageSize = 1000;
+        await shelfProvider.GetItemsAsync(shelfModel);
+        fields[4] = fields[4] with
+        {
+            Options = shelfModel.Items
+                .Select(item => new FieldOption(item.Item.Id.ToString(), item.Item.ToString()))
+                .ToArray()
+        };
+    }
+
+    #endregion
+
+    #region XForm işlemleri
+
+    private XFormHelper<Entity> form = default!;
+
+    private Task OpenFormAsync(Operation operation, Entity? item = null) =>
+        XFormModal.ShowAsync(this, Modal, form, fields, operation, item, dbModel.IsBusy, "Stok kaydı işlemi");
+
+    private async Task OpenImageAsync(Entity stockItem)
+    {
+        if (dbModel.IsBusy || dbModel.HasChanges || stockItem.Id <= 0)
+        {
+            return;
+        }
+
+        var result = await Modal.Show<StockItems_ImageUpload>(
+            new ModalOptions
+            {
+                Title = "Stok kaydı resmi",
+                ShowFooter = false
+            },
+            new()
+            {
+                [nameof(StockItems_ImageUpload.StockItem)] = stockItem
+            });
+        if (result.Confirmed)
+        {
+            await LoadAsync();
+            if (!dbModel.IsError)
+            {
+                dbModel.Message = result.Value as string;
+            }
+        }
+    }
+
+    #endregion
+
+}

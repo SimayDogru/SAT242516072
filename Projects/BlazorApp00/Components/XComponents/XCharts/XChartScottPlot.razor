@@ -5,15 +5,15 @@
 <figure class="m-0">
     @if (!string.IsNullOrWhiteSpace(Title))
     {
-        <figcaption class="h5 mb-3">@Title</figcaption>
+        <figcaption class="h5 mb-3">@LJ[Title]</figcaption>
     }
     @if (image is not null)
     {
-        <img class="img-fluid" src="@image" alt="@Title" />
+        <img class="img-fluid" src="@image" alt="@LJ[Title]" />
     }
     else
     {
-        <p role="status">@message</p>
+        <p role="status">@LJ[message]</p>
     }
 </figure>
 

@@ -2,7 +2,7 @@
 
 <CascadingValue Value="this">
     <div class="x-tabs">
-        <div class="nav nav-tabs" role="tablist" aria-label="@Label">
+        <div class="nav nav-tabs" role="tablist" aria-label="@LJ[Label]">
             @foreach (var tab in tabs)
             {
                 <button @ref="tab.Header" id="@TabId(tab.Key)" type="button" role="tab"
@@ -11,7 +11,7 @@
                         aria-controls="@PanelId(tab.Key)" tabindex="@(CurrentActiveKey == tab.Key ? 0 : -1)"
                         disabled="@tab.Disabled" @onclick="() => ActivateAsync(tab.Key)"
                         @onkeydown="args => OnKeyDownAsync(tab, args)">
-                    @tab.Title
+                    @LJ[tab.Title]
                 </button>
             }
         </div>

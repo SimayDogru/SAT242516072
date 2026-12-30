@@ -17,11 +17,11 @@
                 <div class="modal-header">
                     <h5 class="modal-title"
                         id="@titleId">
-                        @request.Options.Title
+                        @LJ[request.Options.Title]
                     </h5>
                     <button type="button"
                             class="btn-close"
-                            aria-label="Kapat"
+                            aria-label="@LJ["Kapat"]"
                             @onclick="() => modal.Close()">
                     </button>
                 </div>
@@ -35,7 +35,7 @@
                     {
                         @if (request.Options.Message is { } message)
                         {
-                            <p>@message</p>
+                            <p>@LJ[message]</p>
                         }
                         @if (request.Options.Type == ModalType.Prompt)
                         {
@@ -62,13 +62,13 @@
                                 <button type="button"
                                         class="btn btn-outline-secondary"
                                         @onclick="() => modal.Close()">
-                                    @request.Options.CancelText
+                                    @LJ[request.Options.CancelText]
                                 </button>
                             }
                             <button type="button"
                                     class="btn btn-primary"
                                     @onclick="Accept">
-                                @request.Options.OkText
+                                @LJ[request.Options.OkText]
                             </button>
                         }
                     </div>

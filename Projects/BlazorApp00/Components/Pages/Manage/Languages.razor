@@ -9,34 +9,34 @@
 @if (!string.IsNullOrEmpty(message))
 {
     <div class="alert @(error ? "alert-danger" : "alert-success")"
-         role="alert">@message</div>
+         role="alert">@LJ[message]</div>
 }
 
 <div class="d-flex flex-wrap gap-2 mb-3">
     <button class="btn btn-primary"
             disabled="@busy"
             @onclick="SaveAsync">
-        Save
+        @LJ["Save"]
     </button>
     <button class="btn btn-outline-info"
             disabled="@busy"
             @onclick="LoadAsync">
-        Refresh
+        @LJ["Refresh"]
     </button>
     <button class="btn btn-outline-success"
             disabled="@(busy || table is null)"
             @onclick="AddRow">
-        AddKey
+        @LJ["AddKey"]
     </button>
     <button class="btn btn-outline-warning"
             disabled="@(busy || selected.Count == 0)"
             @onclick="EditSelected">
-        EditSelected
+        @LJ["EditSelected"]
     </button>
     <button class="btn btn-outline-danger"
             disabled="@(busy || selected.Count == 0)"
             @onclick="DeleteSelected">
-        DeleteSelected
+        @LJ["DeleteSelected"]
     </button>
 </div>
 
@@ -44,20 +44,20 @@
 {
     <div class="d-flex flex-wrap gap-2 mb-3">
         <input class="form-control w-auto"
-               placeholder="KeyOrTranslation"
-               aria-label="Search"
+               placeholder="@LJ["KeyOrTranslation"]"
+               aria-label="@LJ["Search"]"
                value="@search"
                @oninput="Search"
                disabled="@busy" />
         <input class="form-control w-auto"
-               placeholder="LanguageCode (it, en-US...)"
-               aria-label="NewLanguageCode"
+               placeholder="@LJ["LanguageCode (it, en-US...)"]"
+               aria-label="@LJ["NewLanguageCode"]"
                @bind="newLanguage"
                disabled="@busy" />
         <button class="btn btn-outline-success"
                 disabled="@busy"
                 @onclick="AddLanguage">
-            AddLanguage
+            @LJ["AddLanguage"]
         </button>
     </div>
 
@@ -67,7 +67,7 @@
                 <tr>
                     <th>
                         <input type="checkbox"
-                               aria-label="SelectPage"
+                               aria-label="@LJ["SelectPage"]"
                                disabled="@busy"
                                checked="@(PageRows.Any() && PageRows.All(selected.Contains))"
                                @onchange="SelectPage" />
@@ -77,13 +77,13 @@
                         <th>
                             <button class="btn btn-link p-0 text-nowrap"
                                     @onclick="() => Sort(column.ColumnName)">
-                                @(column.ColumnName == "Key" ? "Key" : LanguageFiles.Culture(column.ColumnName).EnglishName)
+                                @(column.ColumnName == "Key" ? LJ["Key"].Value : LanguageFiles.Culture(column.ColumnName).EnglishName)
                                 @(sortColumn == column.ColumnName ? descending ? "▼" : "▲" : "")
                             </button>
                         </th>
                     }
                     <th>
-                        Actions
+                        @LJ["Actions"]
                     </th>
                 </tr>
             </thead>
@@ -94,7 +94,7 @@
                         class="@(row.RowState == DataRowState.Unchanged ? "" : "table-warning")">
                         <td>
                             <input type="checkbox"
-                                   aria-label="SelectRow"
+                                   aria-label="@LJ["SelectRow"]"
                                    checked="@selected.Contains(row)"
                                    disabled="@busy"
                                    @onchange="e => Select(row, e.Value is true)" /></td>
@@ -120,12 +120,12 @@
                             <button class="btn btn-sm btn-outline-warning"
                                     disabled="@busy"
                                     @onclick="() => ToggleEdit(row)">
-                                @(editing.Contains(row) ? "Done" : "Edit")
+                                @(editing.Contains(row) ? LJ["Done"].Value : LJ["Edit"].Value)
                             </button>
                             <button class="btn btn-sm btn-outline-danger"
                                     disabled="@busy"
                                     @onclick="() => Delete(row)">
-                                Delete
+                                @LJ["Delete"]
                             </button>
                         </td>
                     </tr>
@@ -137,16 +137,16 @@
         <button class="btn btn-sm btn-outline-secondary"
                 disabled="@(page == 1)"
                 @onclick="() => page--">
-            Previous
+            @LJ["Previous"]
         </button>
-        <span>@(page) / @PageCount — @filtered.Length records</span>
+        <span>@LJ["Page"].Value @(page) / @PageCount · @filtered.Length @LJ["records"].Value</span>
         <button class="btn btn-sm btn-outline-secondary"
                 disabled="@(page == PageCount)"
                 @onclick="() => page++">
-            Next
+            @LJ["Next"]
         </button>
         <select class="form-select form-select-sm w-auto"
-                aria-label="PageSize"
+                aria-label="@LJ["PageSize"]"
                 value="@pageSize"
                 @onchange="PageSizeChanged">
             <option value="10">

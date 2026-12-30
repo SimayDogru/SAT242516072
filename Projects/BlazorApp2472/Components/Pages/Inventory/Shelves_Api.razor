@@ -1,0 +1,81 @@
+@page "/shelves-api"
+@attribute [NavMenuAuthorize("shelves-api")]
+@using System.Diagnostics
+@using ApiServices
+@using DbModels
+@using FieldDefinitions
+@using Entities
+@using Entity = Entities.Shelf
+@using Enums
+@using Extensions
+
+@inject ShelfApiService Api
+@inject ModalService Modal
+@inject Logging.LogService LogService
+
+<XPageTitle Title="Depo rafları"
+            Subtitle="@(lastLoadMilliseconds is { } elapsed ? $"{LJ["Son yükleme"]}: {elapsed:F2} ms" : null)" />
+<XFilter TItem="Entity" Model="model" Fields="fields" OnChanged="FilterAsync" />
+<XSort TItem="Entity" Model="model" Fields="fields" OnChanged="LoadAsync" />
+<XPager TItem="Entity" Model="model" OnChanged="LoadAsync" />
+<XTable TItem="Entity" Model="model" Fields="fields"
+        ShowSelection="true" ShowFormActions="true" ShowInlineActions="true"
+        OnNew="() => OpenFormAsync(Operation.Insert)"
+        OnUpdate="item => OpenFormAsync(Operation.Update, item)"
+        OnDelete="item => OpenFormAsync(Operation.Delete, item)"
+        OnSave="SaveAsync" />
+
+@code
+{
+    private readonly DbModel<Entity> model = new();
+    private readonly FieldDefinition[] fields =
+    [
+        new(nameof(Entity.Id), "Id"),
+        new(nameof(Entity.Name), "Raf adı")
+    ];
+    private double? lastLoadMilliseconds;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private Task FilterAsync()
+    {
+        model.Pagination.PageNumber = 1;
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        var stopwatch = Stopwatch.StartNew();
+        try { await Api.GetItemsAsync(model); }
+        finally { stopwatch.Stop(); lastLoadMilliseconds = stopwatch.Elapsed.TotalMilliseconds; }
+    }
+
+    private async Task OpenFormAsync(Operation operation, Entity? item = null)
+    {
+        if (model.IsBusy || model.HasChanges) return;
+        var result = await Modal.Show<Shelves_ApiForm>(
+            new ModalOptions { Title = "Depo rafları", ShowFooter = false },
+            new()
+            {
+                [nameof(Shelves_ApiForm.ShelfId)] = item?.Id ?? 0,
+                [nameof(Shelves_ApiForm.Operation)] = operation,
+                [nameof(Shelves_ApiForm.Fields)] = fields
+            });
+        if (result.Confirmed)
+        {
+            await LoadAsync();
+            if (!model.IsError) model.Message = result.Value as string;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        if (model.IsBusy || !model.HasChanges) return;
+        var changes = model.Items.Where(row => row.Operation.HasValue)
+            .Select(row => (Operation: row.Operation!.Value, row.Item.Id, row.Item.Name)).ToArray();
+        await Api.SetItemsAsync(model);
+        if (model.IsError) return;
+        foreach (var change in changes)
+            await LogService.WriteAsync(change.Operation.ToString(), $"Raf id={change.Id}; name={change.Name}", category: "Raflar_API");
+    }
+}

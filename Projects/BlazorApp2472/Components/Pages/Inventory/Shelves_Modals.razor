@@ -1,0 +1,131 @@
+@using System.Diagnostics
+@using ApiServices
+@using BlazorApp2472.Components.XComponents
+@using DbModels
+@using DbProviders
+@using Helpers
+@using Entities
+@using Entity = Entities.Shelf
+@using Enums
+@using Extensions
+@using FieldDefinitions
+
+@inject ModalService Modal
+@inject IDbProvider<Entity> DbProvider
+@inject Logging.LogService LogService
+@inject ShelfApiService Api
+
+<XPageTitle Title="Depo rafları"
+            Subtitle="@(lastLoadMilliseconds is { } elapsed ? $"{LJ["Son yükleme"]}: {elapsed:F2} ms" : null)" />
+<div class="d-flex justify-content-end my-2">
+    <button type="button" class="btn btn-primary" disabled="@model.IsBusy" @onclick="AddViaApiAsync">
+        @LJ["Yeni"] (API)
+    </button>
+</div>
+<XFilter TItem="Entity" Model="model" Fields="fields" OnChanged="LoadAsync" />
+<XSort TItem="Entity" Model="model" Fields="fields" OnChanged="LoadAsync" />
+<XPager TItem="Entity" Model="model" OnChanged="LoadAsync" />
+<XTable TItem="Entity" Model="model" Fields="fields"
+        ShowSelection="true" ShowFormActions="true" ShowInlineActions="true"
+        OnNew="() => OpenFormAsync(Operation.Insert)"
+        OnUpdate="item => OpenFormAsync(Operation.Update, item)"
+        OnDelete="item => OpenFormAsync(Operation.Delete, item)"
+        OnSave="SaveAsync" />
+
+@code
+{
+    private readonly DbModel<Entity> model = new();
+    private readonly FieldDefinition[] fields =
+    [
+        new(nameof(Entity.Id), "Id"),
+        new(nameof(Entity.Name), "Raf adı")
+    ];
+    private XFormHelper<Entity> form = default!;
+    private double? lastLoadMilliseconds;
+
+    protected override Task OnInitializedAsync()
+    {
+        form = new XFormHelper<Entity>(model);
+        model.GetProcedure = "Warehouse.Sp_Get_Shelves";
+        model.SetProcedure = "Warehouse.Sp_Set_Shelves";
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        form.Close();
+        var stopwatch = Stopwatch.StartNew();
+        try { await DbProvider.GetItemsAsync(model); }
+        finally { stopwatch.Stop(); lastLoadMilliseconds = stopwatch.Elapsed.TotalMilliseconds; }
+    }
+
+    private async Task OpenFormAsync(Operation operation, Entity? item = null)
+    {
+        if (model.IsBusy || model.HasChanges) return;
+        var source = item is null ? new Entity() : Clone(item);
+        var result = await Modal.Show<XForm<Entity>>(
+            new ModalOptions { Title = "Depo rafları", ShowFooter = false },
+            new()
+            {
+                [nameof(XForm<Entity>.Item)] = source,
+                [nameof(XForm<Entity>.Fields)] = fields,
+                [nameof(XForm<Entity>.Operation)] = operation,
+                [nameof(XForm<Entity>.IsBusy)] = model.IsBusy,
+                [nameof(XForm<Entity>.OnSave)] = EventCallback.Factory.Create<Entity>(this, entity => Modal.Close(true, entity)),
+                [nameof(XForm<Entity>.OnClose)] = EventCallback.Factory.Create(this, () => Modal.Close())
+            });
+        if (!result.Confirmed || result.Value is not Entity saved) return;
+
+        var writeModel = new DbModel<Entity>
+        {
+            GetProcedure = "Warehouse.Sp_Get_Shelves",
+            SetProcedure = "Warehouse.Sp_Set_Shelves"
+        };
+        writeModel.Items.Add(new DbItem<Entity>(saved, operation == Operation.Insert) { Operation = operation, Selected = true });
+        await DbProvider.SetItemsAsync(writeModel);
+        if (writeModel.IsError)
+        {
+            model.IsError = true;
+            model.Message = writeModel.Message;
+            return;
+        }
+
+        await LogService.WriteAsync(operation.ToString(), $"Raf id={saved.Id}; name={saved.Name}", category: "Raflar_Modals");
+        await LoadAsync();
+        model.Message = writeModel.Message;
+    }
+
+    private async Task AddViaApiAsync()
+    {
+        if (model.IsBusy) return;
+        var result = await Modal.Show<Shelves_ApiForm>(
+            new ModalOptions { Title = LJ["Depo rafları"], ShowFooter = false },
+            new()
+            {
+                [nameof(Shelves_ApiForm.ShelfId)] = 0,
+                [nameof(Shelves_ApiForm.Operation)] = Operation.Insert,
+                [nameof(Shelves_ApiForm.Fields)] = fields
+            });
+        if (!result.Confirmed) return;
+        await LoadAsync();
+        if (!model.IsError) model.Message = result.Value as string;
+    }
+    private async Task SaveAsync()
+    {
+        if (model.IsBusy || !model.HasChanges) return;
+        var changes = model.Items.Where(row => row.Operation.HasValue)
+            .Select(row => (Operation: row.Operation!.Value, row.Item.Id, row.Item.Name)).ToArray();
+        await DbProvider.SetItemsAsync(model);
+        if (model.IsError) return;
+        foreach (var change in changes)
+            await LogService.WriteAsync(change.Operation.ToString(), $"Raf id={change.Id}; name={change.Name}", category: "Raflar_Modals");
+    }
+
+    private static Entity Clone(Entity item) => new()
+    {
+        Id = item.Id,
+        Name = item.Name,
+        CreatedBy = item.CreatedBy,
+        CreatedDateTime = item.CreatedDateTime
+    };
+}

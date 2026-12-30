@@ -19,21 +19,21 @@
          Include="IncludeDepartment"
          BeforeEdit="LoadDepartments">
     <EditFields Context="entity">
-        <label>Ad<InputText @bind-Value="entity.FirstName" /></label>
-        <label>Soyad<InputText @bind-Value="entity.LastName" /></label>
+        <label>@LJ["Ad"]<InputText @bind-Value="entity.FirstName" /></label>
+        <label>@LJ["Soyad"]<InputText @bind-Value="entity.LastName" /></label>
         <label>
-            Cinsiyet
+            @LJ["Cinsiyet"]
             <InputSelect @bind-Value="entity.Gender">
                 @foreach (var gender in Enum.GetValues<Gender>())
                 {
-                    <option value="@gender.ToInt()">@gender.DisplaySymbolText()</option>
+                    <option value="@gender.ToInt()">@gender.DisplaySymbolText(LJ)</option>
                 }
             </InputSelect>
         </label>
         <label>
-            Bölüm
+            @LJ["Bölüm"]
             <InputSelect @bind-Value="entity.DepartmentId">
-                <option value="">Bölüm seçin</option>
+                <option value="">@LJ["Bölüm seçin"]</option>
                 @foreach (var department in departments)
                 {
                     <option value="@department.Id">@department.Name</option>
@@ -51,7 +51,7 @@
         new(nameof(Student.FirstName), "Ad", Editable: true),
         new(nameof(Student.LastName), "Soyad", Editable: true),
         new(nameof(Student.Gender), "Cinsiyet", Editable: true, Filterable: false,
-            Display: student => student.Gender.ToEnum<Gender>().DisplaySymbolText()),
+            Display: student => student.Gender.ToEnum<Gender>().DisplayText(), LocalizeDisplay: true),
         new(nameof(Student.DepartmentId), "Bölüm Id", Editable: true),
         new("Department.Name", "Bölüm"),
         new(nameof(Student.CreatedBy), "Oluşturan"),

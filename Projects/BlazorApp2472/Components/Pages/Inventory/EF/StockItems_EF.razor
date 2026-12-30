@@ -1,0 +1,297 @@
+@page "/ef-stock-items"
+@attribute [NavMenuAuthorize("ef-stock-items")]
+@using DbContexts
+@using Microsoft.EntityFrameworkCore
+@using Entities
+@using Entity=Entities.StockItem
+@using Enums
+@using Extensions
+@using BlazorApp2472.Components.Pages.Inventory
+@inject IDbContextFactory<XDbContext> Factory
+@inject Logging.LogService LogService
+@inject ModalService Modal
+
+<div class="ef-data-page">
+<PageTitle>@LJ["Stok kayıtları (EF)"]</PageTitle>
+<h1>@LJ["Stok kayıtları (EF)"]</h1>
+
+@* EF sorgusunun filtre, sıralama ve sayfalama ölçütleri. *@
+<fieldset disabled="@busy">
+    <legend>@LJ["Filtre"]</legend>
+    <label>@LJ["Id"]<input type="number" @bind='filterId' /></label>
+    <label>@LJ["Ürün adı"]<input @bind='filterName' /></label>
+    <label>@LJ["Stok kodu"]<input @bind='filterSku' /></label>
+    <label>@LJ["Sayım durumu"]
+        <select @bind='filterCountStatus'>
+            <option value="">@LJ["Tümü"]</option>
+            @foreach (var status in Enum.GetValues<CountStatus>())
+            {
+                <option value="@status.ToInt()">@status.DisplayText(LJ)</option>
+            }
+        </select>
+    </label>
+    <label>@LJ["Depo rafı"]
+        <select @bind='filterShelfId'>
+            <option value="">@LJ["Tümü"]</option>
+            @foreach (var shelf in shelves)
+            {
+                <option value="@shelf.Id">@shelf.Name</option>
+            }
+        </select>
+    </label>
+    <button type="button" @onclick="FilterAsync">@LJ["Listele"]</button>
+</fieldset>
+
+<fieldset disabled="@busy">
+    <label>@LJ["Sıralama"]
+        <select @bind="orderBy" @bind:after="FilterAsync">
+            @foreach (var field in sortFields)
+            {
+                <option value="@($"{field.Name} ASC")">@field.Label ↑</option>
+                <option value="@($"{field.Name} DESC")">@field.Label ↓</option>
+            }
+        </select>
+    </label>
+    <label>@LJ["Sayfa boyutu"]
+        <select @bind="pageSize" @bind:after="FilterAsync">
+            @foreach (var size in new[] { 5, 10, 20, 50 })
+            {
+                <option value="@size">@size</option>
+            }
+        </select>
+    </label>
+    <button type="button" @onclick="() => GoToPageAsync(pageNumber - 1)" disabled="@(pageNumber <= 1)">@LJ["Önceki"]</button>
+    <span>@pageNumber / @totalPages · @totalCount kayıt</span>
+    <button type="button" @onclick="() => GoToPageAsync(pageNumber + 1)" disabled="@(pageNumber >= totalPages)">@LJ["Sonraki"]</button>
+</fieldset>
+
+@* Ekleme, güncelleme ve silme aynı formda yapılır. *@
+@if (formOperation is { } operation)
+{
+    <EditForm @key="editItem" Model="editItem" OnSubmit="SaveAsync" class="card card-body mb-3">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <fieldset disabled="@(busy || operation == Operation.Delete)">
+            <legend>@operation.DisplayText(LJ)</legend>
+            <label>@LJ["Ürün adı"]<InputText class="form-control" @bind-Value="editItem.Name" /></label>
+            <label>@LJ["Stok kodu"]<InputText class="form-control" @bind-Value="editItem.Sku" /></label>
+            <label>@LJ["Mevcut miktar"]<InputNumber class="form-control" @bind-Value="editItem.Quantity" /></label>
+            <label>@LJ["Sayılan miktar"]<InputNumber class="form-control" @bind-Value="editItem.CountedQuantity" /></label>
+            <label>@LJ["Kritik stok sınırı"]<InputNumber class="form-control" @bind-Value="editItem.MinimumQuantity" /></label>
+            <label>@LJ["Sayım durumu"]
+                <InputSelect class="form-select" @bind-Value="editItem.CountStatus">
+                    @foreach (var status in Enum.GetValues<CountStatus>())
+                    {
+                        <option value="@status.ToInt()">@status.DisplayText(LJ)</option>
+                    }
+                </InputSelect>
+            </label>
+            <label>@LJ["Depo rafı"]
+                <InputSelect class="form-select" @bind-Value="editItem.ShelfId">
+                    <option value="">@LJ["Depo rafı seçin"]</option>
+                    @foreach (var shelf in shelves)
+                    {
+                        <option value="@shelf.Id">@shelf.Name</option>
+                    }
+                </InputSelect>
+            </label>
+        </fieldset>
+        <button type="submit" disabled="@busy">@LJ["Kaydet"]</button>
+        <button type="button" @onclick="CloseForm" disabled="@busy">@LJ["Kapat"]</button>
+    </EditForm>
+}
+
+<p>
+    <button type="button" @onclick="() => OpenForm(Operation.Insert)" disabled="@busy">@LJ["Yeni"]</button>
+</p>
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <p class="alert alert-info" role="status">@LJ[message]</p>
+}
+
+<div class="table-responsive">
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr><th>@LJ["Id"]</th><th>@LJ["Resim"]</th><th>@LJ["Ürün adı"]</th><th>@LJ["Stok kodu"]</th><th>@LJ["Mevcut miktar"]</th><th>@LJ["Sayılan miktar"]</th><th>@LJ["Kritik stok sınırı"]</th><th>@LJ["Sayım durumu"]</th><th>@LJ["Depo rafı"]</th><th>@LJ["İşlemler"]</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var row in items)
+        {
+            <tr @key="row.Id">
+                <td>@row.Id</td>
+                <td>
+                    <img class="ef-item-image"
+                         src="@(string.IsNullOrWhiteSpace(row.ImagePath) ? "images/no-image.svg" : row.ImagePath)"
+                         alt="@LJ["Resim"]"
+                         onerror="this.onerror=null;this.src='images/no-image.svg'" />
+                </td>
+                <td>@row.Name</td>
+                <td>@row.Sku</td>
+                <td>@row.Quantity</td>
+                <td>@(row.CountedQuantity?.ToString() ?? "—")</td>
+                <td>@row.MinimumQuantity</td>
+                <td>@(row.CountStatus.ToEnum<CountStatus>().DisplayText(LJ))</td>
+                <td>@row.Shelf?.Name</td>
+                <td class="ef-item-actions">
+                    <button type="button" class="ef-image-button"
+                            title="@LJ["Resim yükle / seç"]"
+                            aria-label="@LJ["Resim yükle veya seç"]"
+                            @onclick="() => OpenImageAsync(row)" disabled="@busy">
+                        @LJ["Resim"]
+                    </button>
+                    <button type="button" class="ef-update-button" @onclick="() => OpenForm(Operation.Update, row)" disabled="@busy">@LJ["Güncelle"]</button>
+                    <button type="button" class="ef-delete-button" @onclick="() => OpenForm(Operation.Delete, row)" disabled="@busy">@LJ["Sil"]</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+</div>
+
+@code
+{
+    private static readonly (string Name, string Label)[] sortFields = [(nameof(Entity.Id), "Id"), (nameof(Entity.Name), "Ürün adı"), (nameof(Entity.Sku), "Stok kodu"), (nameof(Entity.Quantity), "Mevcut miktar"), (nameof(Entity.CountedQuantity), "Sayılan miktar"), (nameof(Entity.MinimumQuantity), "Kritik stok sınırı"), (nameof(Entity.CountStatus), "Sayım durumu"), (nameof(Entity.ShelfId), "Depo rafı")];
+    private int? filterId;
+    private string filterName = "";
+    private string filterSku = "";
+    private byte? filterCountStatus;
+    private int? filterShelfId;
+    private List<Shelf> shelves = [];
+    private string orderBy = "Id ASC";
+    private int pageNumber = 1, pageSize = 10, totalCount, totalPages = 1;
+    private bool busy;
+    private string? message;
+    private List<Entity> items = [];
+    private Operation? formOperation;
+    private Entity editItem = new();
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        if (busy) return;
+        busy = true;
+        message = null;
+        CloseForm();
+        try
+        {
+            await using var db = await Factory.CreateDbContextAsync();
+            shelves = await db.Shelves.AsNoTracking().OrderBy(item => item.Name).ToListAsync();
+            var query = db.StockItems.Include(item => item.Shelf).AsNoTracking();
+            if (filterId is { } id) query = query.Where(item => item.Id == id);
+            if (!string.IsNullOrWhiteSpace(filterName)) query = query.Where(item => item.Name != null && item.Name.Contains(filterName.Trim()));
+            if (!string.IsNullOrWhiteSpace(filterSku)) query = query.Where(item => item.Sku != null && item.Sku.Contains(filterSku.Trim()));
+            if (filterCountStatus is { } status) query = query.Where(item => item.CountStatus == status);
+            if (filterShelfId is { } shelfId) query = query.Where(item => item.ShelfId == shelfId);
+            totalCount = await query.CountAsync();
+            totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)pageSize));
+            pageNumber = Math.Clamp(pageNumber, 1, totalPages);
+            query = orderBy switch
+            {
+                "Id ASC" => query.OrderBy(item => item.Id),
+                "Id DESC" => query.OrderByDescending(item => item.Id),
+                "Name ASC" => query.OrderBy(item => item.Name).ThenBy(item => item.Id),
+                "Name DESC" => query.OrderByDescending(item => item.Name).ThenBy(item => item.Id),
+                "Sku ASC" => query.OrderBy(item => item.Sku).ThenBy(item => item.Id),
+                "Sku DESC" => query.OrderByDescending(item => item.Sku).ThenBy(item => item.Id),
+                "Quantity ASC" => query.OrderBy(item => item.Quantity).ThenBy(item => item.Id),
+                "Quantity DESC" => query.OrderByDescending(item => item.Quantity).ThenBy(item => item.Id),
+                "CountedQuantity ASC" => query.OrderBy(item => item.CountedQuantity).ThenBy(item => item.Id),
+                "CountedQuantity DESC" => query.OrderByDescending(item => item.CountedQuantity).ThenBy(item => item.Id),
+                "MinimumQuantity ASC" => query.OrderBy(item => item.MinimumQuantity).ThenBy(item => item.Id),
+                "MinimumQuantity DESC" => query.OrderByDescending(item => item.MinimumQuantity).ThenBy(item => item.Id),
+                "CountStatus ASC" => query.OrderBy(item => item.CountStatus).ThenBy(item => item.Id),
+                "CountStatus DESC" => query.OrderByDescending(item => item.CountStatus).ThenBy(item => item.Id),
+                "ShelfId ASC" => query.OrderBy(item => item.ShelfId).ThenBy(item => item.Id),
+                "ShelfId DESC" => query.OrderByDescending(item => item.ShelfId).ThenBy(item => item.Id),
+                _ => query.OrderBy(item => item.Id)
+            };
+            items = await query.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+        }
+        catch (Exception) { message = "Kayıtlar okunamadı. Bağlantıyı ve filtreleri kontrol edin."; }
+        finally { busy = false; }
+    }
+
+    private Task FilterAsync() { pageNumber = 1; return LoadAsync(); }
+
+    private Task GoToPageAsync(int page)
+    {
+        pageNumber = Math.Clamp(page, 1, totalPages);
+        return LoadAsync();
+    }
+
+    private void OpenForm(Operation operation, Entity? item = null)
+    {
+        if (busy) return;
+        formOperation = operation;
+        editItem = item is null ? new Entity() : Clone(item);
+    }
+
+    private void CloseForm() => formOperation = null;
+
+    private async Task OpenImageAsync(Entity item)
+    {
+        if (busy || item.Id <= 0) return;
+        var result = await Modal.Show<StockItems_ImageUpload>(
+            new ModalOptions { Title = LJ["Resim yükle / seç"], ShowFooter = false },
+            new() { [nameof(StockItems_ImageUpload.StockItem)] = item });
+        if (!result.Confirmed) return;
+        await LoadAsync();
+        if (message is null) message = result.Value as string;
+    }
+
+    private async Task SaveAsync(EditContext context)
+    {
+        if (busy || formOperation is null) return;
+        if (formOperation != Operation.Delete && !context.Validate()) return;
+        busy = true;
+        message = null;
+        var saved = false;
+        try
+        {
+            await using var db = await Factory.CreateDbContextAsync();
+            var entity = formOperation == Operation.Insert ? new Entity()
+                : await db.StockItems.FindAsync(editItem.Id) ?? throw new InvalidOperationException("Kayıt bulunamadı.");
+            if (formOperation == Operation.Delete) db.Remove(entity);
+            else
+            {
+                entity.Name = editItem.Name;
+                entity.Sku = editItem.Sku;
+                entity.Quantity = editItem.Quantity;
+                entity.CountedQuantity = editItem.CountedQuantity;
+                entity.MinimumQuantity = editItem.MinimumQuantity;
+                entity.CountStatus = editItem.CountStatus;
+                entity.ShelfId = editItem.ShelfId;
+                if (formOperation == Operation.Insert) db.Add(entity);
+            }
+            await db.SaveChangesAsync();
+            await LogService.WriteAsync(formOperation.Value.ToString(),
+                $"Stok kaydı id={entity.Id}; ürün={entity.Name}; kod={entity.Sku}", category: "EF_StokKayitlari");
+            saved = true;
+        }
+        catch (Exception) { message = "Kayıt yapılamadı. Alanları ve bağlantıyı kontrol edin."; }
+        finally { busy = false; }
+        if (saved)
+        {
+            CloseForm();
+            await LoadAsync();
+            message ??= "Kayıt işlemi tamamlandı.";
+        }
+    }
+
+    private static Entity Clone(Entity item) => new()
+    {
+        Id = item.Id,
+        Name = item.Name,
+        Sku = item.Sku,
+        Quantity = item.Quantity,
+        CountedQuantity = item.CountedQuantity,
+        MinimumQuantity = item.MinimumQuantity,
+        CountStatus = item.CountStatus,
+        ShelfId = item.ShelfId,
+        ImagePath = item.ImagePath,
+        CreatedBy = item.CreatedBy,
+        CreatedDateTime = item.CreatedDateTime
+    };
+}

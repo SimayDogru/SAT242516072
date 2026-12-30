@@ -12,7 +12,9 @@ public sealed record EFColumn<T>(
  
     bool Filterable = true,
  
-    Func<T, string?>? Display = null)
+    Func<T, string?>? Display = null,
+
+    bool LocalizeDisplay = false)
  
 {
  

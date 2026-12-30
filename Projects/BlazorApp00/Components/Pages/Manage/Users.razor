@@ -12,32 +12,32 @@
 @if (message is not null)
 {
     <div class="alert @(failed ? "alert-danger" : "alert-success")"
-         role="status">@message</div>
+         role="status">@LJ[message]</div>
 }
 
 <fieldset disabled="@busy">
     <div class="d-flex flex-wrap gap-2 mb-3">
         <button class="btn btn-success"
                 @onclick="() => EditAsync()">
-            NewUser
+            @LJ["NewUser"]
         </button>
         <button class="btn btn-outline-primary"
                 @onclick="OpenRolesAsync">
-            Roles
+            @LJ["Roles"]
         </button>
         <input class="form-control w-auto"
-               aria-label="SearchUsers"
-               placeholder="UserNameOrEmail"
+               aria-label="@LJ["SearchUsers"]"
+               placeholder="@LJ["UserNameOrEmail"]"
                @bind="search" />
         <button class="btn btn-outline-info"
                 @onclick="SearchAsync">
-            SearchAndRefresh
+            @LJ["SearchAndRefresh"]
         </button>
     </div>
 
     <div class="table-responsive">
         <table class="table table-sm align-middle">
-            <thead><tr><th>UserName</th><th>Email</th><th>Roles</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>@LJ["UserName"]</th><th>@LJ["Email"]</th><th>@LJ["Roles"]</th><th>@LJ["Status"]</th><th>@LJ["Actions"]</th></tr></thead>
             <tbody>
                 @foreach (var user in users)
                 {
@@ -46,21 +46,21 @@
                             @user.UserName
                         </td><td>@user.Email</td><td>@string.Join(", ", user.Roles)</td>
                         <td>
-                            @(user.IsLocked ? "Locked" : !user.EmailConfirmed ? "EmailNotConfirmed" : "Active")
+                            @(user.IsLocked ? LJ["Locked"].Value : !user.EmailConfirmed ? LJ["EmailNotConfirmed"].Value : LJ["Active"].Value)
                         </td>
                         <td class="text-nowrap">
                             <button class="btn btn-sm btn-outline-primary"
                                     @onclick="() => OpenUserRolesAsync(user)">
-                                Roles
+                                @LJ["Roles"]
                             </button>
                             <button class="btn btn-sm btn-outline-warning"
                                     @onclick="() => EditAsync(user)">
-                                Edit
+                                @LJ["Edit"]
                             </button>
                             <button class="btn btn-sm btn-outline-danger"
                                     disabled="@(user.Id == currentUserId)"
                                     @onclick="() => DeleteAsync(user)">
-                                Delete
+                                @LJ["Delete"]
                             </button>
                         </td>
                     </tr>
@@ -72,13 +72,13 @@
         <button class="btn btn-sm btn-outline-secondary"
                 disabled="@(page <= 1)"
                 @onclick="() => ChangePageAsync(-1)">
-            Previous
+            @LJ["Previous"]
         </button>
-        <span>Page @(page) / @pageCount · @total users</span>
+        <span>@LJ["Page"].Value @(page) / @pageCount · @total @LJ["users"].Value</span>
         <button class="btn btn-sm btn-outline-secondary"
                 disabled="@(page >= pageCount)"
                 @onclick="() => ChangePageAsync(1)">
-            Next
+            @LJ["Next"]
         </button>
     </div>
 </fieldset>
@@ -176,7 +176,7 @@
     {
         if (!(await modal.Show(new ModalOptions
         {
-            Message = $"Delete user '{user.UserName}'?",
+            Message = LJ["Delete user '{0}'?", user.UserName].Value,
             Type = ModalType.Confirm,
             Title = "DeleteUser",
             OkText = "Delete",

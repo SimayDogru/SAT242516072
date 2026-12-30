@@ -1,0 +1,37 @@
+@typeparam TItem
+@using EFClasses
+
+<fieldset class="card card-body mb-3" disabled="@Model.IsBusy">
+    <div class="d-flex flex-wrap align-items-end gap-2">
+        <label>
+            <span class="form-label">@LJ["Sayfa boyutu"]</span>
+            <select class="form-select" @bind="Model.PageSize" @bind:after="ResizeAsync">
+                @foreach (var size in new[] { 5, 10, 20, 50 })
+                {
+                    <option value="@size">@size</option>
+                }
+            </select>
+        </label>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => GoAsync(Model.PageNumber - 1)" disabled="@(Model.PageNumber <= 1)">@LJ["Önceki"]</button>
+        <span class="pb-2">@LJ["Page"].Value @Model.PageNumber / @Model.TotalPages · @Model.TotalCount @LJ["records"].Value</span>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => GoAsync(Model.PageNumber + 1)" disabled="@(Model.PageNumber >= Model.TotalPages)">@LJ["Sonraki"]</button>
+    </div>
+</fieldset>
+
+@code
+{
+    [Parameter, EditorRequired] public EFModel<TItem> Model { get; set; } = default!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private Task ResizeAsync()
+    {
+        Model.PageNumber = 1;
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task GoAsync(int page)
+    {
+        Model.PageNumber = Math.Clamp(page, 1, Math.Max(1, Model.TotalPages));
+        return OnChanged.InvokeAsync();
+    }
+}

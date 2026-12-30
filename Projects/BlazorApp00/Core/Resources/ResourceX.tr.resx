@@ -1,12 +1,1296 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="Home" xml:space="preserve"><value>Anasayfa</value></data>
-  <data name="Welcome" xml:space="preserve"><value>Hoşgeldiniz</value></data>
-  <data name="Insert" xml:space="preserve"><value>Ekle</value></data>
-  <data name="Update" xml:space="preserve"><value>Güncelle</value></data>
-  <data name="Delete" xml:space="preserve"><value>Sil</value></data>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>Ana sayfa</value>
+  </data>
+  <data name="HelloWorld" xml:space="preserve">
+    <value>Merhaba, dünya!</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Hoş geldiniz</value>
+  </data>
+  <data name="Operation" xml:space="preserve">
+    <value>İşlem</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="Localization.Key" xml:space="preserve">
+    <value>Yerelleştirme anahtarı</value>
+  </data>
+  <data name="Localization.Value" xml:space="preserve">
+    <value>Yerelleştirme değeri</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Renk</value>
+  </data>
+  <data name="Symbol" xml:space="preserve">
+    <value>Sembol</value>
+  </data>
+  <data name="Translation" xml:space="preserve">
+    <value>Çeviri</value>
+  </data>
+  <data name="Insert" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Anasayfa" xml:space="preserve">
+    <value>Ana sayfa</value>
+  </data>
+  <data name="Depo Raf ve Sayım 2472" xml:space="preserve">
+    <value>Depo Raf ve Sayım 2472</value>
+  </data>
+  <data name="LanguageFiles" xml:space="preserve">
+    <value>Dil dosyaları</value>
+  </data>
+  <data name="NavMenu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="UsersAndRoles" xml:space="preserve">
+    <value>Kullanıcılar ve roller</value>
+  </data>
+  <data name="UserRoles" xml:space="preserve">
+    <value>Kullanıcı rolleri</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="URL" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Simge</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Sıra</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>İzinler</value>
+  </data>
+  <data name="Visible" xml:space="preserve">
+    <value>Görünür</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Anahtar</value>
+  </data>
+  <data name="Records" xml:space="preserve">
+    <value>Kayıtlar</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="users" xml:space="preserve">
+    <value>kullanıcı</value>
+  </data>
+  <data name="PageSummary" xml:space="preserve">
+    <value>Sayfa {1} / {2} · {0:N0} kayıt</value>
+  </data>
+  <data name="No records" xml:space="preserve">
+    <value>Kayıt yok</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="SaveAll" xml:space="preserve">
+    <value>Tümünü kaydet</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="Everyone" xml:space="preserve">
+    <value>Herkes</value>
+  </data>
+  <data name="SignedInUsers" xml:space="preserve">
+    <value>Giriş yapan kullanıcılar</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="SearchAndRefresh" xml:space="preserve">
+    <value>Ara ve yenile</value>
+  </data>
+  <data name="SearchUsers" xml:space="preserve">
+    <value>Kullanıcı ara</value>
+  </data>
+  <data name="UserNameOrEmail" xml:space="preserve">
+    <value>Kullanıcı adı veya e-posta</value>
+  </data>
+  <data name="AddKey" xml:space="preserve">
+    <value>Anahtar ekle</value>
+  </data>
+  <data name="AddLanguage" xml:space="preserve">
+    <value>Dil ekle</value>
+  </data>
+  <data name="EditSelected" xml:space="preserve">
+    <value>Seçileni düzenle</value>
+  </data>
+  <data name="DeleteSelected" xml:space="preserve">
+    <value>Seçileni sil</value>
+  </data>
+  <data name="ApplyToList" xml:space="preserve">
+    <value>Listeye uygula</value>
+  </data>
+  <data name="NewMenu" xml:space="preserve">
+    <value>Yeni menü öğesi</value>
+  </data>
+  <data name="NewUser" xml:space="preserve">
+    <value>Yeni kullanıcı</value>
+  </data>
+  <data name="NewLanguageCode" xml:space="preserve">
+    <value>Yeni dil kodu</value>
+  </data>
+  <data name="LanguageCode (it, en-US...)" xml:space="preserve">
+    <value>Dil kodu (it, en-US...)</value>
+  </data>
+  <data name="KeyOrTranslation" xml:space="preserve">
+    <value>Anahtar veya çeviri</value>
+  </data>
+  <data name="ShowInMenu" xml:space="preserve">
+    <value>Menüde göster</value>
+  </data>
+  <data name="Public" xml:space="preserve">
+    <value>Herkese açık</value>
+  </data>
+  <data name="AllowedRoles" xml:space="preserve">
+    <value>İzin verilen roller</value>
+  </data>
+  <data name="RoleName" xml:space="preserve">
+    <value>Rol adı</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>E-posta doğrulandı</value>
+  </data>
+  <data name="AccountLocked" xml:space="preserve">
+    <value>Hesap kilitli</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roller</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Kilitli</value>
+  </data>
+  <data name="EmailNotConfirmed" xml:space="preserve">
+    <value>E-posta doğrulanmadı</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="PageSize" xml:space="preserve">
+    <value>Sayfa boyutu</value>
+  </data>
+  <data name="SelectPage" xml:space="preserve">
+    <value>Sayfayı seç</value>
+  </data>
+  <data name="SelectRow" xml:space="preserve">
+    <value>Satırı seç</value>
+  </data>
+  <data name="Language files saved. Refresh the page to display new languages and translations." xml:space="preserve">
+    <value>Dil dosyaları kaydedildi. Yeni dilleri ve çevirileri görmek için sayfayı yenileyin.</value>
+  </data>
+  <data name="The new language will be created with Save. Enter translations in the edited rows." xml:space="preserve">
+    <value>Yeni dil Kaydet düğmesiyle oluşturulur. Düzenlenen satırlara çevirileri girin.</value>
+  </data>
+  <data name="The key cannot be empty." xml:space="preserve">
+    <value>Anahtar boş olamaz.</value>
+  </data>
+  <data name="This language already exists." xml:space="preserve">
+    <value>Bu dil zaten mevcut.</value>
+  </data>
+  <data name="Enter a valid language code, such as tr, en or en-US." xml:space="preserve">
+    <value>tr, en veya en-US gibi geçerli bir dil kodu girin.</value>
+  </data>
+  <data name="Ad" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Soyad" xml:space="preserve">
+    <value>Soyad</value>
+  </data>
+  <data name="Bölüm" xml:space="preserve">
+    <value>Bölüm</value>
+  </data>
+  <data name="Bölüm adı" xml:space="preserve">
+    <value>Bölüm adı</value>
+  </data>
+  <data name="Bölüm seçin" xml:space="preserve">
+    <value>Bölüm seçin</value>
+  </data>
+  <data name="Cinsiyet" xml:space="preserve">
+    <value>Cinsiyet</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Kimlik</value>
+  </data>
+  <data name="Depo rafı" xml:space="preserve">
+    <value>Depo rafı</value>
+  </data>
+  <data name="Depo rafı seçin" xml:space="preserve">
+    <value>Depo rafı seçin</value>
+  </data>
+  <data name="Raf adı" xml:space="preserve">
+    <value>Raf adı</value>
+  </data>
+  <data name="Ürün adı" xml:space="preserve">
+    <value>Ürün adı</value>
+  </data>
+  <data name="Stok kodu" xml:space="preserve">
+    <value>Stok kodu</value>
+  </data>
+  <data name="Sayım durumu" xml:space="preserve">
+    <value>Sayım durumu</value>
+  </data>
+  <data name="Filtre" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="Filtre alanı" xml:space="preserve">
+    <value>Filtre alanı</value>
+  </data>
+  <data name="Filtre değeri" xml:space="preserve">
+    <value>Filtre değeri</value>
+  </data>
+  <data name="Listele" xml:space="preserve">
+    <value>Listele</value>
+  </data>
+  <data name="Sıralama" xml:space="preserve">
+    <value>Sıralama</value>
+  </data>
+  <data name="Sıralama alanı ve yönü" xml:space="preserve">
+    <value>Sıralama alanı ve yönü</value>
+  </data>
+  <data name="Sıralama yönü" xml:space="preserve">
+    <value>Sıralama yönü</value>
+  </data>
+  <data name="Artan" xml:space="preserve">
+    <value>Artan</value>
+  </data>
+  <data name="Azalan" xml:space="preserve">
+    <value>Azalan</value>
+  </data>
+  <data name="Yeni" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="Vazgeç" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="İptal" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Kapat" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Kaydet" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Tümü" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Sonraki" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="Önceki" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Güncelle" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Sil" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Bekleyen işlem" xml:space="preserve">
+    <value>Bekleyen işlem</value>
+  </data>
+  <data name="Listeye alınan değişiklikler Kaydet ile veritabanına gönderilir." xml:space="preserve">
+    <value>Listeye alınan değişiklikler Kaydet ile veritabanına gönderilir.</value>
+  </data>
+  <data name="Listeye uygula" xml:space="preserve">
+    <value>Listeye uygula</value>
+  </data>
+  <data name="Veritabanına kaydet" xml:space="preserve">
+    <value>Veritabanına kaydet</value>
+  </data>
+  <data name="Grafik verileri" xml:space="preserve">
+    <value>Grafik verileri</value>
+  </data>
+  <data name="Gösterilecek veri yok." xml:space="preserve">
+    <value>Gösterilecek veri yok.</value>
+  </data>
+  <data name="Yenile" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="Başlangıç" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="Bitiş" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir." xml:space="preserve">
+    <value>Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir.</value>
+  </data>
+  <data name="Raporu göster" xml:space="preserve">
+    <value>Raporu göster</value>
+  </data>
+  <data name="CSV indir" xml:space="preserve">
+    <value>CSV indir</value>
+  </data>
+  <data name="PDF indir" xml:space="preserve">
+    <value>PDF indir</value>
+  </data>
+  <data name="Dosyayı API üzerinden gönder" xml:space="preserve">
+    <value>Dosyayı API üzerinden gönder</value>
+  </data>
+  <data name="Profil resmi" xml:space="preserve">
+    <value>Profil resmi</value>
+  </data>
+  <data name="Resmi kaldır" xml:space="preserve">
+    <value>Resmi kaldır</value>
+  </data>
+  <data name="Resim yükle / seç" xml:space="preserve">
+    <value>Resim yükle / seç</value>
+  </data>
+  <data name="Resim yükle veya seç" xml:space="preserve">
+    <value>Resim yükle veya seç</value>
+  </data>
+  <data name="Seçilen dosya" xml:space="preserve">
+    <value>Seçilen dosya</value>
+  </data>
+  <data name="Seçimden çıkar" xml:space="preserve">
+    <value>Seçimden çıkar</value>
+  </data>
+  <data name="Ad ile hızlı ekle" xml:space="preserve">
+    <value>Ad ile hızlı ekle</value>
+  </data>
+  <data name="Bir pasta grafiğine tek seri gönderin." xml:space="preserve">
+    <value>Bir pasta grafiğine tek seri gönderin.</value>
+  </data>
+  <data name="Depo rafları" xml:space="preserve">
+    <value>Depo rafları</value>
+  </data>
+  <data name="Depo rafları (Simple)" xml:space="preserve">
+    <value>Depo rafları (Simple)</value>
+  </data>
+  <data name="Depo rafları (EF Simple)" xml:space="preserve">
+    <value>Depo rafları (EF Simple)</value>
+  </data>
+  <data name="EF - Depo rafları" xml:space="preserve">
+    <value>EF - Depo rafları</value>
+  </data>
+  <data name="Stok kayıtları" xml:space="preserve">
+    <value>Stok kayıtları</value>
+  </data>
+  <data name="Stok kayıtları (Simple)" xml:space="preserve">
+    <value>Stok kayıtları (Simple)</value>
+  </data>
+  <data name="Stok kayıtları (EF Simple)" xml:space="preserve">
+    <value>Stok kayıtları (EF Simple)</value>
+  </data>
+  <data name="EF - Stok kayıtları" xml:space="preserve">
+    <value>EF - Stok kayıtları</value>
+  </data>
+  <data name="Stok kayıtları - API" xml:space="preserve">
+    <value>Stok kayıtları - API</value>
+  </data>
+  <data name="Stok kayıtları - Loglama" xml:space="preserve">
+    <value>Stok kayıtları - Loglama</value>
+  </data>
+  <data name="Stok kayıtları - Modal" xml:space="preserve">
+    <value>Stok kayıtları - Modal</value>
+  </data>
+  <data name="Stok kayıtları - Resim yükleme" xml:space="preserve">
+    <value>Stok kayıtları - Resim yükleme</value>
+  </data>
+  <data name="Raf ve sayım durumuna göre stok kayıtları" xml:space="preserve">
+    <value>Raf ve sayım durumuna göre stok kayıtları</value>
+  </data>
+  <data name="Stok sayım raporları" xml:space="preserve">
+    <value>Stok sayım raporları</value>
+  </data>
+  <data name="Stok kayıt işlemleri" xml:space="preserve">
+    <value>Stok kayıt işlemleri</value>
+  </data>
+  <data name="Modal işlemleri" xml:space="preserve">
+    <value>Modal işlemleri</value>
+  </data>
+  <data name="API işlemleri" xml:space="preserve">
+    <value>API işlemleri</value>
+  </data>
+  <data name="Görsel ekleme" xml:space="preserve">
+    <value>Görsel ekleme</value>
+  </data>
+  <data name="Grafik türü" xml:space="preserve">
+    <value>Grafik türü</value>
+  </data>
+  <data name="Bar" xml:space="preserve">
+    <value>Sütun</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>Çizgi</value>
+  </data>
+  <data name="Pie" xml:space="preserve">
+    <value>Pasta</value>
+  </data>
+  <data name="Bölümler (Simple)" xml:space="preserve">
+    <value>Bölümler (Simple)</value>
+  </data>
+  <data name="Bölümler (EF Simple)" xml:space="preserve">
+    <value>Bölümler (EF Simple)</value>
+  </data>
+  <data name="Öğrenciler (Simple)" xml:space="preserve">
+    <value>Öğrenciler (Simple)</value>
+  </data>
+  <data name="Öğrenciler (EF Simple)" xml:space="preserve">
+    <value>Öğrenciler (EF Simple)</value>
+  </data>
+  <data name="Counter" xml:space="preserve">
+    <value>Sayaç</value>
+  </data>
+  <data name="Click me" xml:space="preserve">
+    <value>Tıkla</value>
+  </data>
+  <data name="Weather" xml:space="preserve">
+    <value>Hava durumu</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="Temp. (C)" xml:space="preserve">
+    <value>Sıcaklık (C)</value>
+  </data>
+  <data name="Temp. (F)" xml:space="preserve">
+    <value>Sıcaklık (F)</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>Erişim reddedildi</value>
+  </data>
+  <data name="You do not have access to this resource." xml:space="preserve">
+    <value>Bu kaynağa erişiminiz yok.</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>İsteğiniz işlenirken bir hata oluştu.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Error." xml:space="preserve">
+    <value>Hata.</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>İstek kimliği:</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Geliştirme</value>
+  </data>
+  <data name="Development Mode" xml:space="preserve">
+    <value>Geliştirme kipi</value>
+  </data>
+  <data name="Swapping to" xml:space="preserve">
+    <value>Şuna geçiliyor:</value>
+  </data>
+  <data name="environment by setting the" xml:space="preserve">
+    <value>ortam değişkenini ayarlayarak</value>
+  </data>
+  <data name="environment variable to" xml:space="preserve">
+    <value>ortam değişkenini şu değere getirerek</value>
+  </data>
+  <data name="environment will display more detailed information about the error that occurred." xml:space="preserve">
+    <value>ortamı oluşan hata hakkında daha ayrıntılı bilgi gösterir.</value>
+  </data>
+  <data name="and restarting the app." xml:space="preserve">
+    <value>ve uygulamayı yeniden başlatarak.</value>
+  </data>
+  <data name="You are authenticated" xml:space="preserve">
+    <value>Kimliğiniz doğrulandı</value>
+  </data>
+  <data name="Log in" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Kayıt ol</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Çıkış yap</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Erişim reddedildi</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Add another service to log in." xml:space="preserve">
+    <value>Giriş yapmak için başka bir hizmet ekleyin.</value>
+  </data>
+  <data name="Add authenticator app" xml:space="preserve">
+    <value>Kimlik doğrulama uygulaması ekle</value>
+  </data>
+  <data name="Authenticator app" xml:space="preserve">
+    <value>Kimlik doğrulama uygulaması</value>
+  </data>
+  <data name="Authenticator code" xml:space="preserve">
+    <value>Kimlik doğrulama kodu</value>
+  </data>
+  <data name="Change email" xml:space="preserve">
+    <value>E-postayı değiştir</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>Parolayı değiştir</value>
+  </data>
+  <data name="Change your account settings" xml:space="preserve">
+    <value>Hesap ayarlarınızı değiştirin</value>
+  </data>
+  <data name="Click here to confirm your account" xml:space="preserve">
+    <value>Hesabınızı doğrulamak için buraya tıklayın</value>
+  </data>
+  <data name="Confirm email" xml:space="preserve">
+    <value>E-postayı doğrula</value>
+  </data>
+  <data name="Confirm email change" xml:space="preserve">
+    <value>E-posta değişikliğini doğrula</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>Parolayı doğrula</value>
+  </data>
+  <data name="Delete Personal Data" xml:space="preserve">
+    <value>Kişisel verileri sil</value>
+  </data>
+  <data name="Delete data and close my account" xml:space="preserve">
+    <value>Verileri sil ve hesabımı kapat</value>
+  </data>
+  <data name="Delete this role?" xml:space="preserve">
+    <value>Bu rol silinsin mi?</value>
+  </data>
+  <data name="Deleting this data will permanently remove your account, and this cannot be recovered." xml:space="preserve">
+    <value>Bu veriler silinirse hesabınız kalıcı olarak kaldırılır ve geri alınamaz.</value>
+  </data>
+  <data name="Disable 2FA" xml:space="preserve">
+    <value>İki adımlı doğrulamayı kapat</value>
+  </data>
+  <data name="Disable two-factor authentication (2FA)" xml:space="preserve">
+    <value>İki adımlı doğrulamayı (2FA) kapat</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Download a two-factor authenticator app like Microsoft Authenticator for" xml:space="preserve">
+    <value>Telefonunuza Microsoft Authenticator gibi iki adımlı doğrulama uygulaması indirin:</value>
+  </data>
+  <data name="Forget this browser" xml:space="preserve">
+    <value>Bu tarayıcıyı unut</value>
+  </data>
+  <data name="Forgot password confirmation" xml:space="preserve">
+    <value>Parola sıfırlama isteği alındı</value>
+  </data>
+  <data name="Forgot your password?" xml:space="preserve">
+    <value>Parolanızı mı unuttunuz?</value>
+  </data>
+  <data name="Generate Recovery Codes" xml:space="preserve">
+    <value>Kurtarma kodları oluştur</value>
+  </data>
+  <data name="Generate two-factor authentication (2FA) recovery codes" xml:space="preserve">
+    <value>İki adımlı doğrulama (2FA) kurtarma kodları oluştur</value>
+  </data>
+  <data name="If you reset your authenticator key your authenticator app will not work until you reconfigure it." xml:space="preserve">
+    <value>Kimlik doğrulama anahtarınızı sıfırlarsanız uygulamayı yeniden yapılandırana kadar çalışmaz.</value>
+  </data>
+  <data name="Invalid password reset" xml:space="preserve">
+    <value>Parola sıfırlama bağlantısı geçersiz</value>
+  </data>
+  <data name="Invalid user" xml:space="preserve">
+    <value>Kullanıcı geçersiz</value>
+  </data>
+  <data name="Learn how to" xml:space="preserve">
+    <value>Şunları öğrenin:</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Yükleniyor...</value>
+  </data>
+  <data name="Locked out" xml:space="preserve">
+    <value>Hesap kilitlendi</value>
+  </data>
+  <data name="Manage email" xml:space="preserve">
+    <value>E-postayı yönet</value>
+  </data>
+  <data name="Manage your account" xml:space="preserve">
+    <value>Hesabınızı yönetin</value>
+  </data>
+  <data name="Manage your external logins" xml:space="preserve">
+    <value>Harici oturum açma bilgilerinizi yönetin</value>
+  </data>
+  <data name="New email" xml:space="preserve">
+    <value>Yeni e-posta</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>Yeni parola</value>
+  </data>
+  <data name="Old password" xml:space="preserve">
+    <value>Eski parola</value>
+  </data>
+  <data name="Personal Data" xml:space="preserve">
+    <value>Kişisel veriler</value>
+  </data>
+  <data name="Phone number" xml:space="preserve">
+    <value>Telefon numarası</value>
+  </data>
+  <data name="Please check your email to confirm your account." xml:space="preserve">
+    <value>Hesabınızı doğrulamak için e-postanızı kontrol edin.</value>
+  </data>
+  <data name="Please check your email to reset your password." xml:space="preserve">
+    <value>Parolanızı sıfırlamak için e-postanızı kontrol edin.</value>
+  </data>
+  <data name="Please choose your username." xml:space="preserve">
+    <value>Lütfen kullanıcı adınızı seçin.</value>
+  </data>
+  <data name="Please confirm your new password." xml:space="preserve">
+    <value>Lütfen yeni parolanızı doğrulayın.</value>
+  </data>
+  <data name="Please confirm your password." xml:space="preserve">
+    <value>Lütfen parolanızı doğrulayın.</value>
+  </data>
+  <data name="Please enter new email." xml:space="preserve">
+    <value>Lütfen yeni e-posta adresinizi girin.</value>
+  </data>
+  <data name="Please enter the code." xml:space="preserve">
+    <value>Lütfen kodu girin.</value>
+  </data>
+  <data name="Please enter your email." xml:space="preserve">
+    <value>Lütfen e-posta adresinizi girin.</value>
+  </data>
+  <data name="Please enter your new password." xml:space="preserve">
+    <value>Lütfen yeni parolanızı girin.</value>
+  </data>
+  <data name="Please enter your old password." xml:space="preserve">
+    <value>Lütfen eski parolanızı girin.</value>
+  </data>
+  <data name="Please enter your password." xml:space="preserve">
+    <value>Lütfen parolanızı girin.</value>
+  </data>
+  <data name="Please enter your phone number." xml:space="preserve">
+    <value>Lütfen telefon numaranızı girin.</value>
+  </data>
+  <data name="Privacy and cookie policy have not been accepted." xml:space="preserve">
+    <value>Gizlilik ve çerez politikası kabul edilmedi.</value>
+  </data>
+  <data name="Put these codes in a safe place." xml:space="preserve">
+    <value>Bu kodları güvenli bir yerde saklayın.</value>
+  </data>
+  <data name="Recovery Code" xml:space="preserve">
+    <value>Kurtarma kodu</value>
+  </data>
+  <data name="Recovery code verification" xml:space="preserve">
+    <value>Kurtarma kodu doğrulaması</value>
+  </data>
+  <data name="Recovery codes" xml:space="preserve">
+    <value>Kurtarma kodları</value>
+  </data>
+  <data name="Registered Logins" xml:space="preserve">
+    <value>Kayıtlı oturum açma yöntemleri</value>
+  </data>
+  <data name="Remember this machine" xml:space="preserve">
+    <value>Bu cihazı hatırla</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Resend" xml:space="preserve">
+    <value>Yeniden gönder</value>
+  </data>
+  <data name="Resend email confirmation" xml:space="preserve">
+    <value>E-posta doğrulamasını yeniden gönder</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="Reset authenticator app" xml:space="preserve">
+    <value>Kimlik doğrulama uygulamasını sıfırla</value>
+  </data>
+  <data name="Reset authenticator key" xml:space="preserve">
+    <value>Kimlik doğrulama anahtarını sıfırla</value>
+  </data>
+  <data name="Reset password" xml:space="preserve">
+    <value>Parolayı sıfırla</value>
+  </data>
+  <data name="Reset password confirmation" xml:space="preserve">
+    <value>Parola sıfırlama onayı</value>
+  </data>
+  <data name="Reset recovery codes" xml:space="preserve">
+    <value>Kurtarma kodlarını sıfırla</value>
+  </data>
+  <data name="Reset your password." xml:space="preserve">
+    <value>Parolanızı sıfırlayın.</value>
+  </data>
+  <data name="Scan the QR Code or enter this key" xml:space="preserve">
+    <value>QR kodunu tarayın veya bu anahtarı girin</value>
+  </data>
+  <data name="Send verification email" xml:space="preserve">
+    <value>Doğrulama e-postası gönder</value>
+  </data>
+  <data name="Set password" xml:space="preserve">
+    <value>Parola belirle</value>
+  </data>
+  <data name="Set up authenticator app" xml:space="preserve">
+    <value>Kimlik doğrulama uygulamasını kur</value>
+  </data>
+  <data name="Set your password" xml:space="preserve">
+    <value>Parolanızı belirleyin</value>
+  </data>
+  <data name="The password reset link is invalid." xml:space="preserve">
+    <value>Parola sıfırlama bağlantısı geçersiz.</value>
+  </data>
+  <data name="There are no external authentication services configured. See this" xml:space="preserve">
+    <value>Harici kimlik doğrulama hizmeti yapılandırılmamış. Ayrıntılar için</value>
+  </data>
+  <data name="This account has been locked out, please try again later." xml:space="preserve">
+    <value>Bu hesap kilitlendi. Lütfen daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="This action only disables 2FA." xml:space="preserve">
+    <value>Bu işlem yalnızca iki adımlı doğrulamayı kapatır.</value>
+  </data>
+  <data name="This app does not currently have a real email sender registered, see" xml:space="preserve">
+    <value>Uygulamada gerçek bir e-posta göndericisi yapılandırılmamış. Ayrıntılar için</value>
+  </data>
+  <data name="This component demonstrates showing data." xml:space="preserve">
+    <value>Bu bileşen verilerin görüntülenmesini gösterir.</value>
+  </data>
+  <data name="To use an authenticator app go through the following steps:" xml:space="preserve">
+    <value>Kimlik doğrulama uygulamasını kullanmak için şu adımları izleyin:</value>
+  </data>
+  <data name="Two-factor authentication" xml:space="preserve">
+    <value>İki adımlı doğrulama</value>
+  </data>
+  <data name="Two-factor authentication (2FA)" xml:space="preserve">
+    <value>İki adımlı doğrulama (2FA)</value>
+  </data>
+  <data name="Update password" xml:space="preserve">
+    <value>Parolayı güncelle</value>
+  </data>
+  <data name="Verification Code" xml:space="preserve">
+    <value>Doğrulama kodu</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>Doğrula</value>
+  </data>
+  <data name="You can" xml:space="preserve">
+    <value>Şunları yapabilirsiniz:</value>
+  </data>
+  <data name="You must" xml:space="preserve">
+    <value>Şunları yapmalısınız:</value>
+  </data>
+  <data name="You should" xml:space="preserve">
+    <value>Şunu yapmalısınız:</value>
+  </data>
+  <data name="You must accept the policy before you can enable two factor authentication." xml:space="preserve">
+    <value>İki adımlı doğrulamayı açmadan önce politikayı kabul etmelisiniz.</value>
+  </data>
+  <data name="You have 1 recovery code left." xml:space="preserve">
+    <value>1 kurtarma kodunuz kaldı.</value>
+  </data>
+  <data name="You have no recovery codes left." xml:space="preserve">
+    <value>Kurtarma kodunuz kalmadı.</value>
+  </data>
+  <data name="Your login is protected with an authenticator app. Enter your authenticator code below." xml:space="preserve">
+    <value>Oturumunuz kimlik doğrulama uygulamasıyla korunuyor. Aşağıya doğrulama kodunuzu girin.</value>
+  </data>
+  <data name="Your password has been reset. Please" xml:space="preserve">
+    <value>Parolanız sıfırlandı. Lütfen</value>
+  </data>
+  <data name="click here to log in" xml:space="preserve">
+    <value>oturum açmak için buraya tıklayın</value>
+  </data>
+  <data name="before you can log in with a recovery code." xml:space="preserve">
+    <value>kurtarma koduyla oturum açmadan önce.</value>
+  </data>
+  <data name="generate a new set of recovery codes" xml:space="preserve">
+    <value>yeni kurtarma kodları oluşturun</value>
+  </data>
+  <data name="reset your authenticator keys." xml:space="preserve">
+    <value>kimlik doğrulama anahtarlarınızı sıfırlayın.</value>
+  </data>
+  <data name="into your two factor authenticator app. Spaces and casing do not matter." xml:space="preserve">
+    <value>iki adımlı doğrulama uygulamanıza girin. Boşluk ve büyük-küçük harf önemli değildir.</value>
+  </data>
+  <data name="log in with a recovery code" xml:space="preserve">
+    <value>kurtarma koduyla oturum açın</value>
+  </data>
+  <data name="or Google Authenticator for" xml:space="preserve">
+    <value>veya Google Authenticator uygulamasını kullanın:</value>
+  </data>
+  <data name="enable QR code generation" xml:space="preserve">
+    <value>QR kodu oluşturmayı etkinleştirin</value>
+  </data>
+  <data name="iOS" xml:space="preserve">
+    <value>iOS</value>
+  </data>
+  <data name="Android" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="and" xml:space="preserve">
+    <value>ve</value>
+  </data>
+  <data name="article about setting up this ASP.NET application to support logging in via external services" xml:space="preserve">
+    <value>harici hizmetlerle oturum açmayı etkinleştirme makalesine</value>
+  </data>
+  <data name="these docs" xml:space="preserve">
+    <value>bu belgelere</value>
+  </data>
+  <data name="for how to configure a real email sender. Normally this would be emailed:" xml:space="preserve">
+    <value>gerçek bir e-posta göndericisi yapılandırma bilgileri için. Normalde bu e-posta ile gönderilirdi:</value>
+  </data>
+  <data name="Delete menu item '{0}'?" xml:space="preserve">
+    <value>'{0}' menü öğesi silinsin mi?</value>
+  </data>
+  <data name="Menu and page permissions saved." xml:space="preserve">
+    <value>Menü ve sayfa izinleri kaydedildi.</value>
+  </data>
+  <data name="The operation could not be completed." xml:space="preserve">
+    <value>İşlem tamamlanamadı.</value>
+  </data>
+  <data name="Role saved." xml:space="preserve">
+    <value>Rol kaydedildi.</value>
+  </data>
+  <data name="Role deleted." xml:space="preserve">
+    <value>Rol silindi.</value>
+  </data>
+  <data name="The role operation could not be completed." xml:space="preserve">
+    <value>Rol işlemi tamamlanamadı.</value>
+  </data>
+  <data name="User saved." xml:space="preserve">
+    <value>Kullanıcı kaydedildi.</value>
+  </data>
+  <data name="User deleted." xml:space="preserve">
+    <value>Kullanıcı silindi.</value>
+  </data>
+  <data name="The user could not be saved." xml:space="preserve">
+    <value>Kullanıcı kaydedilemedi.</value>
+  </data>
+  <data name="The key {0} already exists in the files." xml:space="preserve">
+    <value>{0} anahtarı dosyalarda zaten var.</value>
+  </data>
+  <data name="The language files have changed. Reload the page and reapply your changes." xml:space="preserve">
+    <value>Dil dosyaları değişti. Sayfayı yenileyip değişikliklerinizi yeniden uygulayın.</value>
+  </data>
+  <data name="Keys must contain 1-200 characters." xml:space="preserve">
+    <value>Anahtarlar 1-200 karakter arasında olmalıdır.</value>
+  </data>
+  <data name="Sayfa boyutu" xml:space="preserve">
+    <value>Sayfa boyutu</value>
+  </data>
+  <data name="Sekmeler" xml:space="preserve">
+    <value>Sekmeler</value>
+  </data>
+  <data name="İlk sayfa" xml:space="preserve">
+    <value>İlk sayfa</value>
+  </data>
+  <data name="Önceki sayfa" xml:space="preserve">
+    <value>Önceki sayfa</value>
+  </data>
+  <data name="Sonraki sayfa" xml:space="preserve">
+    <value>Sonraki sayfa</value>
+  </data>
+  <data name="Son sayfa" xml:space="preserve">
+    <value>Son sayfa</value>
+  </data>
+  <data name="Tümünü seç" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="Seçimi kaldır" xml:space="preserve">
+    <value>Seçimi kaldır</value>
+  </data>
+  <data name="Seçimi ters çevir" xml:space="preserve">
+    <value>Seçimi ters çevir</value>
+  </data>
+  <data name="Liste" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="Filtrele" xml:space="preserve">
+    <value>Filtrele</value>
+  </data>
+  <data name="Sayılmadı" xml:space="preserve">
+    <value>Sayılmadı</value>
+  </data>
+  <data name="Sayıldı" xml:space="preserve">
+    <value>Sayıldı</value>
+  </data>
+  <data name="Kategori" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Seri" xml:space="preserve">
+    <value>Seri</value>
+  </data>
+  <data name="Zaman" xml:space="preserve">
+    <value>Zaman</value>
+  </data>
+  <data name="Seviye" xml:space="preserve">
+    <value>Seviye</value>
+  </data>
+  <data name="Mesaj" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Tablo" xml:space="preserve">
+    <value>Tablo</value>
+  </data>
+  <data name="Eski Değer" xml:space="preserve">
+    <value>Eski Değer</value>
+  </data>
+  <data name="Yeni Değer" xml:space="preserve">
+    <value>Yeni Değer</value>
+  </data>
+  <data name="Oluşturan" xml:space="preserve">
+    <value>Oluşturan</value>
+  </data>
+  <data name="Oluşturulma zamanı" xml:space="preserve">
+    <value>Oluşturulma zamanı</value>
+  </data>
+  <data name="Resim" xml:space="preserve">
+    <value>Resim</value>
+  </data>
+  <data name="Beni hatırla" xml:space="preserve">
+    <value>Beni hatırla</value>
+  </data>
+  <data name="E-posta onayını yeniden gönder" xml:space="preserve">
+    <value>E-posta onayını yeniden gönder</value>
+  </data>
+  <data name="Giriş yap" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Kullanıcı adı" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="Parola" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Parolamı unuttum" xml:space="preserve">
+    <value>Parolamı unuttum</value>
+  </data>
+  <data name="Formda güncelle" xml:space="preserve">
+    <value>Formda güncelle</value>
+  </data>
+  <data name="Formda sil" xml:space="preserve">
+    <value>Formda sil</value>
+  </data>
+  <data name="Configure authenticator app" xml:space="preserve">
+    <value>Kimlik doğrulama uygulamasını yapılandırın</value>
+  </data>
+  <data name="Enter your email." xml:space="preserve">
+    <value>E-posta adresinizi girin.</value>
+  </data>
+  <data name="External logins" xml:space="preserve">
+    <value>Harici oturum açma yöntemleri</value>
+  </data>
+  <data name="Register confirmation" xml:space="preserve">
+    <value>Kayıt onayı</value>
+  </data>
+  <data name="JSONLanguage" xml:space="preserve">
+    <value>JSON dili</value>
+  </data>
+  <data name="RESXLanguage" xml:space="preserve">
+    <value>RESX dili</value>
+  </data>
+  <data name="Auth" xml:space="preserve">
+    <value>Kimlik doğrulama</value>
+  </data>
+  <data name="Factory" xml:space="preserve">
+    <value>Fabrika</value>
+  </data>
+  <data name="Logger" xml:space="preserve">
+    <value>Günlükleyici</value>
+  </data>
+  <data name="Dosya Logları" xml:space="preserve">
+    <value>Dosya günlükleri</value>
+  </data>
+  <data name="Trigger Logları" xml:space="preserve">
+    <value>Tetikleyici günlükleri</value>
+  </data>
+  <data name="Veritabanı Logları" xml:space="preserve">
+    <value>Veritabanı günlükleri</value>
+  </data>
+  <data name="Raflara göre stok kayıtları" xml:space="preserve">
+    <value>Raflara göre stok kayıtları</value>
+  </data>
+  <data name="Bölümler" xml:space="preserve">
+    <value>Bölümler</value>
+  </data>
+  <data name="Öğrenciler" xml:space="preserve">
+    <value>Öğrenciler</value>
+  </data>
+  <data name="Bölümlere göre öğrenci sayıları" xml:space="preserve">
+    <value>Bölümlere göre öğrenci sayıları</value>
+  </data>
+  <data name="Bölümlere ve cinsiyete göre öğrenci sayıları" xml:space="preserve">
+    <value>Bölümlere ve cinsiyete göre öğrenci sayıları</value>
+  </data>
+  <data name="Öğrenci raporları" xml:space="preserve">
+    <value>Öğrenci raporları</value>
+  </data>
+  <data name="Öğrenciler - API" xml:space="preserve">
+    <value>Öğrenciler - API</value>
+  </data>
+  <data name="Öğrenciler - Loglama" xml:space="preserve">
+    <value>Öğrenciler - Loglama</value>
+  </data>
+  <data name="Öğrenciler - Modal" xml:space="preserve">
+    <value>Öğrenciler - Modal</value>
+  </data>
+  <data name="Öğrenciler - Resim yükleme" xml:space="preserve">
+    <value>Öğrenciler - Resim yükleme</value>
+  </data>
+  <data name="Öğrenciler - Raporlar" xml:space="preserve">
+    <value>Öğrenciler - Raporlar</value>
+  </data>
+  <data name="(leave blank to keep unchanged)" xml:space="preserve">
+    <value>(değiştirmemek için boş bırakın)</value>
+  </data>
+  <data name="Tamam" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Error: " xml:space="preserve">
+    <value>Hata: </value>
+  </data>
+  <data name="Resim kaydedildi; " xml:space="preserve">
+    <value>Resim kaydedildi; </value>
+  </data>
+  <data name="Error: Invalid authenticator code." xml:space="preserve">
+    <value>Hata: Kimlik doğrulama kodu geçersiz.</value>
+  </data>
+  <data name="Error: Invalid recovery code entered." xml:space="preserve">
+    <value>Hata: Kurtarma kodu geçersiz.</value>
+  </data>
+  <data name="Error: Incorrect password." xml:space="preserve">
+    <value>Hata: Parola yanlış.</value>
+  </data>
+  <data name="Error: Verification code is invalid." xml:space="preserve">
+    <value>Hata: Doğrulama kodu geçersiz.</value>
+  </data>
+  <data name="Error changing email." xml:space="preserve">
+    <value>E-posta değiştirilirken hata oluştu.</value>
+  </data>
+  <data name="Error changing user name." xml:space="preserve">
+    <value>Kullanıcı adı değiştirilirken hata oluştu.</value>
+  </data>
+  <data name="Thank you for confirming your email change." xml:space="preserve">
+    <value>E-posta değişikliğini doğruladığınız için teşekkürler.</value>
+  </data>
+  <data name="Error confirming your email." xml:space="preserve">
+    <value>E-posta doğrulanırken hata oluştu.</value>
+  </data>
+  <data name="Your email is unchanged." xml:space="preserve">
+    <value>E-posta adresiniz değişmedi.</value>
+  </data>
+  <data name="Confirmation link to change email sent. Please check your email." xml:space="preserve">
+    <value>E-posta değişikliği için doğrulama bağlantısı gönderildi. E-postanızı kontrol edin.</value>
+  </data>
+  <data name="Verification email sent. Please check your email." xml:space="preserve">
+    <value>Doğrulama e-postası gönderildi. E-postanızı kontrol edin.</value>
+  </data>
+  <data name="You have generated new recovery codes." xml:space="preserve">
+    <value>Yeni kurtarma kodları oluşturdunuz.</value>
+  </data>
+  <data name="Your authenticator app has been verified." xml:space="preserve">
+    <value>Kimlik doğrulama uygulamanız doğrulandı.</value>
+  </data>
+  <data name="Error finding user for unspecified email" xml:space="preserve">
+    <value>Belirtilen e-posta adresi için kullanıcı bulunamadı.</value>
+  </data>
+  <data name="The external login was not added. External logins can only be associated with one account." xml:space="preserve">
+    <value>Harici oturum açma yöntemi eklenemedi. Her yöntem yalnızca bir hesaba bağlanabilir.</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>İngilizce</value>
+  </data>
+  <data name="Turkish" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="DeleteMenu" xml:space="preserve">
+    <value>Menü öğesini sil</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>Kullanıcıyı sil</value>
+  </data>
+  <data name="Delete user '{0}'?" xml:space="preserve">
+    <value>'{0}' kullanıcısı silinsin mi?</value>
+  </data>
+  <data name="EditMenu: {0}" xml:space="preserve">
+    <value>Menü öğesini düzenle: {0}</value>
+  </data>
+  <data name="If you lose your device and don't have the recovery codes you will lose access to your account." xml:space="preserve">
+    <value>Cihazınızı kaybederseniz ve kurtarma kodlarınız yoksa hesabınıza erişiminizi kaybedersiniz.</value>
+  </data>
+  <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve">
+    <value>Yayımlanmış uygulamalarda Geliştirme ortamı etkin olmamalıdır.</value>
+  </data>
+  <data name="It can result in displaying sensitive information from exceptions to end users." xml:space="preserve">
+    <value>Bu, özel hata bilgilerinin kullanıcılara gösterilmesine neden olabilir.</value>
+  </data>
+  <data name="For local debugging, enable the " xml:space="preserve">
+    <value>Yerel hata ayıklama için şu seçeneği etkinleştirin: </value>
+  </data>
+  <data name="You've successfully authenticated with" xml:space="preserve">
+    <value>Şu hizmetle kimliğiniz doğrulandı:</value>
+  </data>
+  <data name="Associate your {0} account." xml:space="preserve">
+    <value>{0} hesabınızı bağlayın.</value>
+  </data>
+  <data name="Please enter an email address for this site below and click the Register button to finish logging in." xml:space="preserve">
+    <value>Oturum açmayı tamamlamak için aşağıya bu site için bir e-posta adresi girin ve Kayıt Ol düğmesine tıklayın.</value>
+  </data>
+  <data name="Bölüm Id" xml:space="preserve">
+    <value>Bölüm kimliği</value>
+  </data>
+  <data name="Öğrenci sayısı" xml:space="preserve">
+    <value>Öğrenci sayısı</value>
+  </data>
+  <data name="Depo rafı Adı" xml:space="preserve">
+    <value>Depo rafı adı</value>
+  </data>
+  <data name="Depo rafı Id" xml:space="preserve">
+    <value>Depo rafı kimliği</value>
+  </data>
+  <data name="Stok kaydı sayısı" xml:space="preserve">
+    <value>Stok kaydı sayısı</value>
+  </data>
+  <data name="Kayıtlar okunamadı. Filtreyi ve bağlantıyı kontrol edin." xml:space="preserve">
+    <value>Kayıtlar okunamadı. Filtreyi ve bağlantıyı kontrol edin.</value>
+  </data>
+  <data name="Kayıt açılamadı. Listeyi yenileyin." xml:space="preserve">
+    <value>Kayıt açılamadı. Listeyi yenileyin.</value>
+  </data>
+  <data name="Kayıt işlemi tamamlandı." xml:space="preserve">
+    <value>Kayıt işlemi tamamlandı.</value>
+  </data>
+  <data name="Kayıt tamamlandı; liste yenilenemedi." xml:space="preserve">
+    <value>Kayıt tamamlandı; liste yenilenemedi.</value>
+  </data>
+  <data name="Kayıt yapılamadı. Alanları ve bağlantıyı kontrol edin." xml:space="preserve">
+    <value>Kayıt yapılamadı. Alanları ve bağlantıyı kontrol edin.</value>
+  </data>
+  <data name="Kayıt tamamlandı; liste yenilenemedi. Listeyi yeniden yükleyin." xml:space="preserve">
+    <value>Kayıt tamamlandı; liste yenilenemedi. Listeyi yeniden yükleyin.</value>
+  </data>
+  <data name="Kayıtlar okunamadı. Bağlantıyı ve filtreleri kontrol edin." xml:space="preserve">
+    <value>Kayıtlar okunamadı. Bağlantıyı ve filtreleri kontrol edin.</value>
+  </data>
+  <data name="Kayıt bulunamadı." xml:space="preserve">
+    <value>Kayıt bulunamadı.</value>
+  </data>
+  <data name="Kayıt yapılamadı. Alanları kontrol edin." xml:space="preserve">
+    <value>Kayıt yapılamadı. Alanları kontrol edin.</value>
+  </data>
+  <data name="Kaydetme hatası." xml:space="preserve">
+    <value>Kaydetme hatası.</value>
+  </data>
+  <data name="Değişiklikler kaydedildi." xml:space="preserve">
+    <value>Değişiklikler kaydedildi.</value>
+  </data>
+  <data name="Önce tablodaki değişiklikleri kaydedin veya iptal edin." xml:space="preserve">
+    <value>Önce tablodaki değişiklikleri kaydedin veya iptal edin.</value>
+  </data>
+  <data name="Depo rafları okunamadı." xml:space="preserve">
+    <value>Depo rafları okunamadı.</value>
+  </data>
+  <data name="Stok kayıtları okunamadı." xml:space="preserve">
+    <value>Stok kayıtları okunamadı.</value>
+  </data>
+  <data name="Grafik oluşturulamadı." xml:space="preserve">
+    <value>Grafik oluşturulamadı.</value>
+  </data>
+  <data name="Rapor oluşturulamadı. Seçimi ve bağlantıyı kontrol edin." xml:space="preserve">
+    <value>Rapor oluşturulamadı. Seçimi ve bağlantıyı kontrol edin.</value>
+  </data>
+  <data name="Resim Kaydet işleminde kaldırılacak." xml:space="preserve">
+    <value>Resim Kaydet işleminde kaldırılacak.</value>
+  </data>
+  <data name="Profil için resim seçin." xml:space="preserve">
+    <value>Profil için resim seçin.</value>
+  </data>
+  <data name="Kayıt değişmiş olabilir; listeyi yenileyin." xml:space="preserve">
+    <value>Kayıt değişmiş olabilir; listeyi yenileyin.</value>
+  </data>
+  <data name="Error: Kullanıcı adı veya parola hatalı." xml:space="preserve">
+    <value>Hata: Kullanıcı adı veya parola hatalı.</value>
+  </data>
+  <data name="Don't have access to your authenticator device? You can" xml:space="preserve">
+    <value>Kimlik doğrulama cihazınıza erişemiyor musunuz? Şu bağlantıyı kullanarak</value>
+  </data>
+  <data name="EF - Bölümler" xml:space="preserve">
+    <value>EF - Bölümler</value>
+  </data>
+  <data name="EF - Öğrenciler" xml:space="preserve">
+    <value>EF - Öğrenciler</value>
+  </data>
+  <data name="Departments Logs" xml:space="preserve">
+    <value>Bölüm kayıtları</value>
+  </data>
 </root>

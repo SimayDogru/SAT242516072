@@ -1,0 +1,73 @@
+@page "/"
+@attribute [NavMenuAuthorize("")]
+
+<PageTitle>Depo Raf Sayım ve Yönetim Sistemi</PageTitle>
+
+<div class="container-fluid py-2">
+    <section class="p-4 p-lg-5 mb-4 bg-light border rounded-3">
+        <div class="container-fluid py-2">
+            <p class="text-uppercase text-muted fw-semibold small mb-2">Depo Raf Sayım ve Yönetim Sistemi · 2472</p>
+            <h1 class="display-5 fw-bold">Depo raflarını ve stok sayımını tek yerden yönet.</h1>
+            <p class="col-lg-8 fs-5 text-muted mb-4">
+                Raf düzenini, ürün stoklarını ve sayım sonuçlarını yönet; işlem geçmişini ve raporları incele.
+            </p>
+            <a class="btn btn-primary btn-lg me-2 mb-2" href="/stock-items">Stok kayıtlarına git</a>
+            <a class="btn btn-outline-primary btn-lg mb-2" href="/stock-items-reports">Raporları aç</a>
+        </div>
+    </section>
+
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+        <div>
+            <p class="text-uppercase text-muted fw-semibold small mb-1">Çalışma alanı</p>
+            <h2 class="h3 mb-0">Hızlı erişim</h2>
+        </div>
+            <p class="text-muted mb-0">Depo ve sayım işlemlerine buradan devam et.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6 col-xl-3">
+            <a class="text-decoration-none text-reset" href="/stock-items">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-3 mb-3" aria-hidden="true">📦</div>
+                        <h3 class="h5 card-title">Stok kayıtları</h3>
+                        <p class="card-text text-muted mb-0">Ürünleri ekle, düzenle ve raflara ata.</p>
+                    </div>
+                </article>
+            </a>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <a class="text-decoration-none text-reset" href="/shelves">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-3 mb-3" aria-hidden="true">🗂️</div>
+                        <h3 class="h5 card-title">Raflar</h3>
+                        <p class="card-text text-muted mb-0">Depo raflarını ve yerleşimi yönet.</p>
+                    </div>
+                </article>
+            </a>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <a class="text-decoration-none text-reset" href="/stock-items-reports">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-3 mb-3" aria-hidden="true">📑</div>
+                        <h3 class="h5 card-title">Sayım raporları</h3>
+                        <p class="card-text text-muted mb-0">Seçili ürünlerden PDF veya CSV raporu al.</p>
+                    </div>
+                </article>
+            </a>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <a class="text-decoration-none text-reset" href="/stock-items-charts-js">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-3 mb-3" aria-hidden="true">📊</div>
+                        <h3 class="h5 card-title">Stok grafikleri</h3>
+                        <p class="card-text text-muted mb-0">Sayım verilerini grafiklerle incele.</p>
+                    </div>
+                </article>
+            </a>
+        </div>
+    </div>
+</div>

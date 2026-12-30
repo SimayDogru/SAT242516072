@@ -1,0 +1,140 @@
+@page "/stock-items-reports"
+@attribute [NavMenuAuthorize("stock-items-reports")]
+@using Entities
+@using DbModels
+@using DbProviders
+@using Enums
+@using Extensions
+@using FieldDefinitions
+@using Reports
+@inject IDbProvider<StockItem> StockItems
+@inject IDbProvider<Shelf> Shelves
+@inject StockItemReport Report
+
+<XPageTitle Title="Stok sayım raporları" />
+
+<fieldset disabled="@busy">
+    <XFilter TItem="StockItem"
+             Model="model"
+             Fields="fields"
+             OnChanged="Load" />
+
+    <XSort TItem="StockItem"
+           Model="model"
+           Fields="fields"
+           OnChanged="Load" />
+
+    <XPager TItem="StockItem"
+            Model="model"
+            OnChanged="LoadPage" />
+</fieldset>
+
+<XReportActions TRow="StockItemReportRow"
+                Report="Report"
+                ReadRows="Selected"
+                FileName="stockItems"
+                Disabled="@(busy || model.IsBusy || !model.HasSelection)"
+                OnBusyChanged="value => busy = value" />
+
+@if (message is not null)
+{
+    <p role="status">@LJ[message]</p>
+}
+
+<XTable TItem="StockItem"
+        Model="model"
+        Fields="fields"
+        ShowSelection="true"
+        ShowFormActions="false"
+        ShowInlineActions="false"
+        OnSelectionChanged="StateHasChanged" />
+
+<small>Rapor mevcut sayfadaki seçili stok kayıtlarıden oluşur. Sayfa, filtre veya sıralama değişince seçim temizlenir.</small>
+
+@code
+{
+    private readonly DbModel<StockItem> model = new()
+    {
+        GetProcedure = "Warehouse.Sp_Get_StockItems"
+    };
+
+    private readonly FieldDefinition[] fields =
+    [
+        new(nameof(StockItem.Id), "Id", "2-7,12,18-24,36"),
+        new(nameof(StockItem.Name), "Ürün adı", "matkap,kablo"),
+        new(nameof(StockItem.Sku), "Stok kodu", "STK-1001,STK-1002"),
+        new(
+            nameof(StockItem.CountStatus),
+            "Sayım durumu",
+            Options: Enum.GetValues<CountStatus>()
+                .Select(status => new FieldOption(
+                    status.ToInt().ToString(),
+                    status.DisplaySymbolText()))
+                .ToArray()),
+        new(nameof(StockItem.ShelfId), "Depo rafı", Options: []),
+        new(nameof(StockItem.Quantity), "Mevcut miktar", Filterable: false),
+        new(nameof(StockItem.CountedQuantity), "Sayılan miktar", Filterable: false),
+        new(nameof(StockItem.MinimumQuantity), "Kritik stok sınırı", Filterable: false)
+    ];
+
+    private bool busy;
+
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+        try
+        {
+            var shelves = await DbReader.ReadAllAsync(Shelves, "Warehouse.Sp_Get_Shelves");
+            fields[4] = fields[4] with
+            {
+                Options = shelves.Select(shelf => new FieldOption(
+                    shelf.Id.ToString(), shelf.ToString())).ToArray()
+            };
+        }
+        catch (InvalidOperationException)
+        {
+            message = "Depo rafları okunamadı.";
+        }
+    }
+
+    private async Task Load()
+    {
+        model.Pagination.PageNumber = 1;
+        await LoadPage();
+    }
+
+    private async Task LoadPage()
+    {
+        await StockItems.GetItemsAsync(model);
+        message = model.IsError ? "Stok kayıtları okunamadı." : null;
+    }
+
+    private async Task<StockItemReportRow[]> Selected()
+    {
+        var ids = model.Items.Where(x => x.Selected).Select(x => x.Item.Id).Distinct().ToArray();
+        if (ids.Length == 0)
+            throw new InvalidOperationException("Stok kaydı seçin.");
+        var stockItems = await DbReader.ReadSelectedAsync(StockItems, "Warehouse.Sp_Get_StockItems", ids);
+        var shelves = await DbReader.ReadSelectedAsync(
+            Shelves,
+            "Warehouse.Sp_Get_Shelves",
+            stockItems.Where(x => x.ShelfId.HasValue).Select(x => x.ShelfId!.Value));
+        var names = shelves.ToDictionary(x => x.Id, x => x.Name);
+        var selectedOrder = ids.Select((id, index) => (id, index)).ToDictionary(x => x.id, x => x.index);
+        return stockItems.OrderBy(x => selectedOrder[x.Id])
+            .Select(stockItem => new StockItemReportRow
+            {
+                ImagePath = stockItem.ImagePath,
+                Id = stockItem.Id,
+                Name = stockItem.Name,
+                Sku = stockItem.Sku,
+                Quantity = stockItem.Quantity,
+                CountedQuantity = stockItem.CountedQuantity,
+                MinimumQuantity = stockItem.MinimumQuantity,
+                ShelfName = stockItem.ShelfId is int id ? names.GetValueOrDefault(id, id.ToString()) : ""
+            })
+            .ToArray();
+    }
+}

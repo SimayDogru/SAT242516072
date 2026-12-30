@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -83,7 +85,10 @@ builder.Services.AddAuthorization();
 builder.Services.AddLocalization();
 builder.Services.AddSingleton<ResxLanguageCatalog>();
 builder.Services.AddSingleton<LanguageFiles>();
-builder.Services.AddSingleton<JsonLocalizer>();
+var siteSuffixForCulture = builder.Configuration["Site:Suffix"] ?? "";
+var resxCultureCookieName = $"{builder.Environment.ApplicationName}{siteSuffixForCulture}.Culture";
+builder.Services.AddSingleton(new ResxCultureCookieOptions(resxCultureCookieName));
+builder.Services.AddScoped<JsonLocalizer>();
 builder.Services.AddScoped<LanguageAdministrationService>();
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
@@ -92,7 +97,11 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.DefaultRequestCulture = new("tr");
     options.SupportedCultures = cultures;
     options.SupportedUICultures = cultures;
-    options.RequestCultureProviders = [new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()];
+    options.RequestCultureProviders =
+    [
+        new CookieRequestCultureProvider { CookieName = resxCultureCookieName },
+        new AcceptLanguageHeaderRequestCultureProvider()
+    ];
 });
 
 // API: yerel ders örneği; her yayın kendi controller uç noktalarını çağırır.
@@ -120,6 +129,28 @@ builder.Services.AddSingleton<Reports.DepartmentReport>();
 // Grafikler: ScottPlot servis kaydı
 builder.Services.AddSingleton<Charts.ScottPlotChartService>();
 
+// Aynı tarayıcıda iki sitenin oturum çerezleri birbirinin üzerine yazılmaz.
+var siteSuffix = builder.Configuration["Site:Suffix"] ?? "";
+var applicationName = $"{builder.Environment.ApplicationName}{siteSuffix}";
+foreach (var scheme in new[]
+{
+    IdentityConstants.ApplicationScheme,
+    IdentityConstants.ExternalScheme,
+    IdentityConstants.TwoFactorRememberMeScheme,
+    IdentityConstants.TwoFactorUserIdScheme
+})
+{
+    builder.Services.Configure<CookieAuthenticationOptions>(scheme, options =>
+    {
+        options.Cookie.Name = $"{applicationName}.{scheme}";
+    });
+}
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.Cookie.Name = $"{applicationName}.Antiforgery";
+});
+builder.Services.AddDataProtection().SetApplicationName(applicationName);
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -134,7 +165,8 @@ else
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+if (app.Configuration.GetValue("HttpsRedirection:Enabled", true))
+    app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 var storage = app.Services.GetRequiredService<FileStorage.ExternalFileStorageService>();

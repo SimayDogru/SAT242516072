@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
  
 <div class="page">
 <input id="sidebar-toggle"
@@ -21,9 +21,9 @@
 
                    class="sidebar-button btn btn-sm btn-outline-secondary flex-shrink-0"
 
-                   title="ToggleMenu">
+                   title="@LJ["ToggleMenu"]">
 <span aria-hidden="true">☰</span>
-<span class="visually-hidden">ToggleMenu</span>
+<span class="visually-hidden">@LJ["ToggleMenu"]</span>
 </label>
 <div class="d-flex align-items-center gap-2 ms-auto"
 
@@ -43,9 +43,9 @@
  
 <div id="blazor-error-ui">
 
-    An unhandled error has occurred.
-<a href="" class="reload">Reload</a>
-<a class="dismiss">🗙</a>
+    @LJ["UnhandledError"]
+<a href="" class="reload">@LJ["Reload"]</a>
+<a class="dismiss">@LJ["Dismiss"]</a>
 </div>
  
 <XModal />

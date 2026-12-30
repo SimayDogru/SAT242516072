@@ -1,0 +1,201 @@
+.ef-shelves-page {
+    max-width: 100%;
+    padding-bottom: 1.5rem;
+    color: #1f2937;
+}
+
+.ef-shelves-page h1 {
+    margin: .35rem 0 1rem;
+    color: #172554;
+    font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+    font-weight: 650;
+}
+
+.ef-shelves-page > fieldset,
+.ef-shelves-page ::deep form fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .7rem .85rem;
+    min-width: 0;
+    margin: 0 0 .8rem;
+    padding: .8rem .95rem;
+    border: 1px solid #d9e1ec;
+    border-radius: .65rem;
+    background: #f7f9fc;
+}
+
+.ef-shelves-page fieldset legend {
+    float: none;
+    width: auto;
+    margin: 0 0 .1rem;
+    padding: 0 .25rem;
+    color: #334155;
+    font-size: .95rem;
+    font-weight: 650;
+}
+
+.ef-shelves-page label {
+    display: inline-flex;
+    flex-direction: column;
+    gap: .3rem;
+    color: #475569;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.ef-shelves-page ::deep input,
+.ef-shelves-page ::deep select {
+    min-width: 10rem;
+    min-height: 2.35rem;
+    padding: .4rem .65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: .4rem;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+    font-size: .9rem;
+}
+
+.ef-shelves-page ::deep input:focus,
+.ef-shelves-page ::deep select:focus {
+    border-color: #6d91ed;
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgb(59 109 224 / 16%);
+}
+
+.ef-shelves-page button {
+    min-height: 2.35rem;
+    padding: .42rem .8rem;
+    border: 1px solid #315fc7;
+    border-radius: .4rem;
+    background: #315fc7;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.ef-shelves-page button:hover:not(:disabled) {
+    border-color: #244b9f;
+    background: #244b9f;
+}
+
+.ef-shelves-page button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.ef-shelves-page button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.ef-shelves-page > p {
+    margin: .15rem 0 .65rem;
+}
+
+.ef-shelves-page ::deep form.card {
+    margin: .6rem 0 .8rem;
+    padding: 1rem;
+    border: 1px solid #d9e1ec;
+    border-radius: .65rem;
+    background: #fff;
+    box-shadow: 0 .2rem .8rem rgb(15 23 42 / 5%);
+}
+
+.ef-shelves-page ::deep form.card button + button {
+    margin-left: .4rem;
+    border-color: #cbd5e1;
+    background: #fff;
+    color: #334155;
+}
+
+.ef-shelves-page .table-responsive {
+    overflow-x: auto;
+    border: 1px solid #d8e0ea;
+    border-radius: .65rem;
+    background: #fff;
+    box-shadow: 0 .2rem .8rem rgb(15 23 42 / 5%);
+}
+
+.ef-shelves-page .table {
+    width: min(100%, 980px);
+    min-width: 650px;
+    margin: 0;
+    --bs-table-bg: #fff;
+    --bs-table-striped-bg: #f7f9fc;
+    --bs-table-hover-bg: #eef4ff;
+    color: #263244;
+    font-size: .92rem;
+    vertical-align: middle;
+}
+
+.ef-shelves-page .table thead th {
+    padding: .75rem .75rem;
+    border-bottom: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: .84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ef-shelves-page .table thead th:first-child,
+.ef-shelves-page .table tbody td:first-child {
+    width: 110px;
+}
+
+.ef-shelves-page .table thead th:last-child,
+.ef-shelves-page .table tbody td:last-child {
+    width: 240px;
+}
+
+.ef-shelves-page .table tbody td {
+    padding: .55rem .75rem;
+    border-color: #e5eaf1;
+}
+
+.ef-shelves-page .ef-shelf-actions {
+    white-space: nowrap;
+}
+
+.ef-shelves-page .ef-shelf-actions button {
+    min-height: 2rem;
+    margin: .12rem;
+    padding: .34rem .6rem;
+    font-size: .82rem;
+}
+
+.ef-shelves-page .ef-shelf-actions .ef-update-button {
+    border-color: #52647c;
+    background: #52647c;
+}
+
+.ef-shelves-page .ef-shelf-actions .ef-delete-button {
+    border-color: #efc6c6;
+    background: #fff5f5;
+    color: #b42318;
+}
+
+.ef-shelves-page .ef-shelf-actions .ef-delete-button:hover:not(:disabled) {
+    border-color: #d88c8c;
+    background: #fee2e2;
+}
+
+@media (max-width: 720px) {
+    .ef-shelves-page > fieldset,
+    .ef-shelves-page ::deep form fieldset {
+        align-items: stretch;
+    }
+
+    .ef-shelves-page label,
+    .ef-shelves-page ::deep input,
+    .ef-shelves-page ::deep select {
+        width: 100%;
+    }
+
+    .ef-shelves-page ::deep form.card {
+        padding: .75rem;
+    }
+}

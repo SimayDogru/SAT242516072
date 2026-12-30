@@ -1,18 +1,18 @@
-﻿@page "/weather"
+@page "/weather"
 @attribute [NavMenuAuthorize("weather")]
 
-<PageTitle>Weather</PageTitle>
+<PageTitle>@LJ["Weather"]</PageTitle>
 
 <h1>
-    Weather
+    @LJ["Weather"]
 </h1>
 
-<p>This component demonstrates showing data.</p>
+<p>@LJ["This component demonstrates showing data."]</p>
 
 @if (forecasts == null)
 {
     <p>
-        <em>Loading...</em>
+        <em>@LJ["Loading..."]</em>
     </p>
 }
 else
@@ -21,16 +21,16 @@ else
         <thead>
             <tr>
                 <th>
-                    Date
+                    @LJ["Date"]
                 </th>
                 <th>
-                    Temp. (C)
+                    @LJ["Temp. (C)"]
                 </th>
                 <th>
-                    Temp. (F)
+                    @LJ["Temp. (F)"]
                 </th>
                 <th>
-                    Summary
+                    @LJ["Summary"]
                 </th>
             </tr>
         </thead>

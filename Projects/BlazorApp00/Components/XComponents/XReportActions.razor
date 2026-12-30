@@ -5,13 +5,13 @@
 @inject IJSRuntime JS
 
 <div class="mb-2 d-flex gap-2">
-    <button class="btn btn-primary" disabled="@(busy || Disabled)" @onclick="Preview">Raporu göster</button>
-    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(true)">PDF indir</button>
-    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(false)">CSV indir</button>
+    <button class="btn btn-primary" disabled="@(busy || Disabled)" @onclick="Preview">@LJ["Raporu göster"]</button>
+    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(true)">@LJ["PDF indir"]</button>
+    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(false)">@LJ["CSV indir"]</button>
 </div>
 @if (message is not null)
 {
-    <p role="status">@message</p>
+    <p role="status">@LJ[message]</p>
 }
 
 @code

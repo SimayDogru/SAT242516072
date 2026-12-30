@@ -10,7 +10,7 @@
 
 <div class="my-3">
     <img src="@(pendingDelete || string.IsNullOrWhiteSpace(Images.GetPath(Item)) ? "images/no-image.svg" : Images.GetPath(Item))"
-         alt="Profil resmi"
+         alt="@LJ["Profil resmi"]"
          width="120"
          height="120"
          style="object-fit:contain"
@@ -20,7 +20,7 @@
             class="btn btn-outline-danger ms-2"
             disabled="@(busy || string.IsNullOrWhiteSpace(Images.GetPath(Item)))"
             @onclick="MarkDelete">
-        Resmi kaldır
+        @LJ["Resmi kaldır"]
     </button>
 </div>
 
@@ -28,7 +28,7 @@
     <input type="checkbox"
            @bind="useApi"
            disabled="@busy" />
-    Dosyayı API üzerinden gönder
+    @LJ["Dosyayı API üzerinden gönder"]
 </label>
 
 <UploadFiles @ref="upload"
@@ -43,21 +43,21 @@
             class="btn btn-primary"
             disabled="@(busy || (!pendingDelete && selectedCount == 0))"
             @onclick="Save">
-        Kaydet
+        @LJ["Kaydet"]
     </button>
 
     <button type="button"
             class="btn btn-secondary"
             disabled="@busy"
             @onclick="CancelAsync">
-        Vazgeç
+        @LJ["Vazgeç"]
     </button>
 </div>
 
 @if (message is not null)
 {
     <p class="mt-2"
-       role="status">@message</p>
+       role="status">@LJ[message]</p>
 }
 
 @code

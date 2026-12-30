@@ -3,7 +3,7 @@
 <div class="row g-2">
     <div class="col-sm-6">
         <label class="form-label"
-               for="menu-text">Title</label>
+               for="menu-text">@LJ["Title"]</label>
         <input id="menu-text"
                class="form-control"
                maxlength="100"
@@ -11,7 +11,7 @@
     </div>
     <div class="col-sm-6">
         <label class="form-label"
-               for="menu-group">Group</label>
+               for="menu-group">@LJ["Group"]</label>
         <input id="menu-group"
                class="form-control"
                list="menu-groups"
@@ -19,7 +19,7 @@
     </div>
     <div class="col-12">
         <label class="form-label"
-               for="menu-url">URL</label>
+               for="menu-url">@LJ["URL"]</label>
         <input id="menu-url"
                class="form-control"
                @bind="Model.Url"
@@ -27,14 +27,14 @@
     </div>
     <div class="col-sm-4">
         <label class="form-label"
-               for="menu-icon">Icon</label>
+               for="menu-icon">@LJ["Icon"]</label>
         <input id="menu-icon"
                class="form-control"
                @bind="Model.Icon" />
     </div>
     <div class="col-sm-4">
         <label class="form-label"
-               for="menu-color">Color</label>
+               for="menu-color">@LJ["Color"]</label>
         <input id="menu-color"
                type="color"
                class="form-control form-control-color"
@@ -42,7 +42,7 @@
     </div>
     <div class="col-sm-4">
         <label class="form-label"
-               for="menu-order">Order</label>
+               for="menu-order">@LJ["Order"]</label>
         <input id="menu-order"
                type="number"
                class="form-control"
@@ -52,15 +52,15 @@
         <label>
             <input type="checkbox"
                    @bind="Model.ShowInMenu"
-                   disabled="@protectedItem" /> ShowInMenu</label>
+                   disabled="@protectedItem" /> @LJ["ShowInMenu"]</label>
         <label>
             <input type="checkbox"
                    @bind="Model.AllowAnonymous"
-                   disabled="@protectedItem" /> Public</label>
+                   disabled="@protectedItem" /> @LJ["Public"]</label>
     </div>
     <div class="col-12">
         <fieldset disabled="@(protectedItem || Model.AllowAnonymous)">
-            <legend class="fs-6">AllowedRoles</legend>
+            <legend class="fs-6">@LJ["AllowedRoles"]</legend>
             @foreach (var role in Roles)
             {
                 <label class="me-3 mb-2">
@@ -74,11 +74,11 @@
     <div class="col-12 d-flex gap-2">
         <button class="btn @(IsNew ? "btn-success" : "btn-warning")"
                 @onclick="() => modal.Close(true)">
-            ApplyToList
+            @LJ["ApplyToList"]
         </button>
         <button class="btn btn-outline-secondary"
                 @onclick="() => modal.Close()">
-            Cancel
+            @LJ["Cancel"]
         </button>
     </div>
 </div>

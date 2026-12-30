@@ -1,10 +1,10 @@
 @typeparam TItem
 
-<XPageTitle Title="@Title" />
+<XPageTitle Title="@LJ[Title]" />
 
 <div class="d-flex flex-wrap align-items-end gap-2 my-2">
     <label>
-        Başlangıç
+        @LJ["Başlangıç"]
         <input type="date"
                class="form-control"
                @bind="from"
@@ -12,7 +12,7 @@
                disabled="@model.IsBusy" />
     </label>
     <label>
-        Bitiş
+        @LJ["Bitiş"]
         <input type="date"
                class="form-control"
                @bind="to"
@@ -23,10 +23,10 @@
             class="btn btn-primary"
             @onclick="LoadAsync"
             disabled="@model.IsBusy">
-        Listele
+        @LJ["Listele"]
     </button>
 </div>
-<p class="text-muted">Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir.</p>
+<p class="text-muted">@LJ["Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir."]</p>
 
 <XTable TItem="TItem"
         Model="model"

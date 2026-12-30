@@ -3,6 +3,7 @@
 @implements IDisposable
 @inject NavMenuService menu
 @inject ApiSessionState ApiSession
+@inject JsonLocalizer Texts
 
 <Router AppAssembly="typeof(Program).Assembly">
     <Found Context="routeData">
@@ -10,8 +11,8 @@
             <NotAuthorized Context="state">
                 @if (state.User.Identity?.IsAuthenticated == true)
                 {
-                    <h1>Erişim reddedildi</h1>
-                    <p>Bu sayfaya erişim yetkiniz bulunmuyor.</p>
+                    <h1>@Texts["AccessDenied"]</h1>
+                    <p>@Texts["NoPageAccess"]</p>
                 }
                 else
                 {

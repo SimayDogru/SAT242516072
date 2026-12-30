@@ -1,4 +1,4 @@
-﻿@page "/Account/Login"
+@page "/Account/Login"
 
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Authentication
@@ -9,14 +9,14 @@
 @inject ILogger<Login> Logger
 @inject IdentityRedirectManager RedirectManager
 
-<PageTitle>Giriş yap</PageTitle>
+<PageTitle>@LJ["Giriş yap"]</PageTitle>
 
 <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-5">
         <section class="card">
             <div class="card-body p-4">
                 <h1 class="h3 mb-4">
-                    Giriş yap
+                    @LJ["Giriş yap"]
                 </h1>
                 <StatusMessage Message="@errorMessage" />
                 <EditForm Model="Input"
@@ -32,8 +32,8 @@
                                    class="form-control"
                                    autocomplete="username"
                                    aria-required="true"
-                                   placeholder="Kullanıcı adı" />
-                        <label for="username">Kullanıcı adı</label>
+                                   placeholder="@LJ["Kullanıcı adı"]" />
+                        <label for="username">@LJ["Kullanıcı adı"]</label>
                         <ValidationMessage For="() => Input.UserName"
                                            class="text-danger" />
                     </div>
@@ -44,23 +44,23 @@
                                    class="form-control"
                                    autocomplete="current-password"
                                    aria-required="true"
-                                   placeholder="Parola" />
-                        <label for="password">Parola</label>
+                                   placeholder="@LJ["Parola"]" />
+                        <label for="password">@LJ["Parola"]</label>
                         <ValidationMessage For="() => Input.Password"
                                            class="text-danger" />
                     </div>
                     <label class="form-check mb-3">
                         <InputCheckbox @bind-Value="Input.RememberMe"
                                        class="form-check-input" />
-                        <span class="form-check-label">Beni hatırla</span>
+                        <span class="form-check-label">@LJ["Beni hatırla"]</span>
                     </label>
                     <button type="submit"
                             class="w-100 btn btn-primary">
-                        Giriş yap
+                        @LJ["Giriş yap"]
                     </button>
                     <div class="d-flex flex-wrap justify-content-between gap-2 mt-3 small">
-                        <a href="Account/ForgotPassword">Parolamı unuttum</a>
-                        <a href="Account/ResendEmailConfirmation">E-posta onayını yeniden gönder</a>
+                        <a href="Account/ForgotPassword">@LJ["Parolamı unuttum"]</a>
+                        <a href="Account/ResendEmailConfirmation">@LJ["E-posta onayını yeniden gönder"]</a>
                     </div>
                 </EditForm>
             </div>

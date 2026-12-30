@@ -4,14 +4,14 @@
     <div class="d-flex flex-wrap align-items-center gap-2">
         @* Sayfa boyutu *@
         <select class="form-select w-auto"
-                aria-label="Sayfa boyutu"
+                aria-label="@LJ["Sayfa boyutu"]"
                 @bind="Model.Pagination.PageSize"
                 @bind:after="() => OnChanged.InvokeAsync()"
                 disabled="@Model.IsBusy">
             @foreach (var size in PageSizes)
             {
                 <option value="@size">
-                    @size kayıt
+                    @size @LJ["records"]
                 </option>
             }
         </select>
@@ -22,7 +22,7 @@
             {
                 <button type="button"
                         class="btn btn-outline-secondary"
-                        title="@direction.DisplayText()"
+                        title="@direction.DisplayText(LJ)"
                         @onclick="() => GoToPageAsync(TargetPage(direction))"
                         disabled="@DirectionDisabled(direction)">
                     @direction.Symbol()
@@ -44,7 +44,7 @@
             {
                 <button type="button"
                         class="btn btn-outline-secondary"
-                        title="@direction.DisplayText()"
+                        title="@direction.DisplayText(LJ)"
                         @onclick="() => GoToPageAsync(TargetPage(direction))"
                         disabled="@DirectionDisabled(direction)">
                     @direction.Symbol()
@@ -90,7 +90,7 @@
     ];
 
     [Parameter]
-    public string Format { get; set; } = "Sayfa {1} / {2} · {0:N0} kayıt";
+    public string? Format { get; set; }
 
     [Parameter]
     public string BackgroundColor { get; set; } = "primary";
@@ -145,9 +145,9 @@
     {
         var pagination = Model.Pagination;
         return pagination.TotalPageCount == 0
-            ? "0 kayıt"
+            ? LJ["No records"].Value
             : string.Format(
-            Format,
+            Format is null ? LJ["PageSummary"].Value : LJ[Format].Value,
             pagination.TotalRecordCount,
             pagination.PageNumber,
             pagination.TotalPageCount);

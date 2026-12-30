@@ -8,11 +8,11 @@
 @using Microsoft.EntityFrameworkCore
 @inject IDbContextFactory<XDbContext> Factory
 
-<button type="button" @onclick="() => Open(Operation.Insert)" disabled="@Model.IsBusy">Yeni</button>
+<button type="button" @onclick="() => Open(Operation.Insert)" disabled="@Model.IsBusy">@LJ["Yeni"]</button>
 
 @if (Model.Message is not null)
 {
-    <p role="status">@Model.Message</p>
+    <p role="status">@LJ[Model.Message]</p>
 }
 
 @if (operation.HasValue)
@@ -25,8 +25,8 @@
             @EditFields(current)
         </fieldset>
         <div>
-            <button type="submit" disabled="@Model.IsBusy">@(operation == Operation.Delete ? "Sil" : "Kaydet")</button>
-            <button type="button" @onclick="Cancel" disabled="@Model.IsBusy">Vazgeç</button>
+            <button type="submit" disabled="@Model.IsBusy">@(operation == Operation.Delete ? LJ["Sil"].Value : LJ["Kaydet"].Value)</button>
+            <button type="button" @onclick="Cancel" disabled="@Model.IsBusy">@LJ["Vazgeç"]</button>
         </div>
     </EditForm>
 }
@@ -36,9 +36,9 @@
         <tr>
             @foreach (var column in Columns)
             {
-                <th>@column.Title</th>
+                <th>@LJ[column.Title]</th>
             }
-            <th>İşlemler</th>
+            <th>@LJ["İşlemler"]</th>
         </tr>
     </thead>
     <tbody>
@@ -47,11 +47,11 @@
             <tr @key="item.Id">
                 @foreach (var column in Columns)
                 {
-                    <td>@column.Text(item)</td>
+                    <td>@(column.LocalizeDisplay ? LJ[column.Text(item)].Value : column.Text(item))</td>
                 }
                 <td>
-                    <button @onclick="() => Open(Operation.Update, item.Id)" disabled="@Model.IsBusy">Güncelle</button>
-                    <button @onclick="() => Open(Operation.Delete, item.Id)" disabled="@Model.IsBusy">Sil</button>
+                    <button @onclick="() => Open(Operation.Update, item.Id)" disabled="@Model.IsBusy">@LJ["Güncelle"]</button>
+                    <button @onclick="() => Open(Operation.Delete, item.Id)" disabled="@Model.IsBusy">@LJ["Sil"]</button>
                 </td>
             </tr>
         }

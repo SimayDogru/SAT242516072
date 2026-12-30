@@ -1,0 +1,240 @@
+[
+    {
+        "id":  1,
+        "group":  "",
+        "text":  "Home",
+        "url":  "",
+        "icon":  "🏠",
+        "color":  "#d7d7d7",
+        "order":  0,
+        "showInMenu":  true,
+        "allowAnonymous":  true,
+        "roles":  [
+
+                  ]
+    },
+    {
+        "id":  17,
+        "group":  "Admin",
+        "text":  "NavMenu",
+        "url":  "manage/nav-menu-items",
+        "icon":  "⚙️",
+        "color":  "#ea868f",
+        "order":  11,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  18,
+        "group":  "Admin",
+        "text":  "UsersAndRoles",
+        "url":  "manage/users",
+        "icon":  "👤",
+        "color":  "#ea868f",
+        "order":  12,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  20,
+        "group":  "Admin",
+        "text":  "LanguageFiles",
+        "url":  "manage/languages",
+        "icon":  "🌐",
+        "color":  "#ea868f",
+        "order":  13,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  8,
+        "group":  "Logs",
+        "text":  "FileLogs",
+        "url":  "logs_file",
+        "icon":  "📄",
+        "color":  "#ffda6a",
+        "order":  21,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  9,
+        "group":  "Logs",
+        "text":  "DatabaseLogs",
+        "url":  "logs_db",
+        "icon":  "📄",
+        "color":  "#ffda6a",
+        "order":  22,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  10,
+        "group":  "Logs",
+        "text":  "TriggerLogs",
+        "url":  "logs_trigger",
+        "icon":  "📄",
+        "color":  "#ffda6a",
+        "order":  23,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  30,
+        "group":  "EF",
+        "text":  "Raflar (EF)",
+        "url":  "ef-shelves",
+        "icon":  "📚",
+        "color":  "#75b798",
+        "order":  29,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  31,
+        "group":  "EF",
+        "text":  "Stok kayıtları (EF)",
+        "url":  "ef-stock-items",
+        "icon":  "👥",
+        "color":  "#75b798",
+        "order":  30,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  4,
+        "group":  "Depo Rafları",
+        "text":  "Depo rafları",
+        "url":  "shelves",
+        "icon":  "📚",
+        "color":  "#6edff6",
+        "order":  41,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  32,
+        "group":  "Depo Rafları",
+        "text":  "Raflar (API)",
+        "url":  "shelves-api",
+        "icon":  "🔌",
+        "color":  "#d7d7d7",
+        "order":  42,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  7,
+        "group":  "Stok ve Sayım",
+        "text":  "Stok kayıtları",
+        "url":  "stock-items",
+        "icon":  "👥",
+        "color":  "#6edff6",
+        "order":  50,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+
+                  ]
+    },
+    {
+        "id":  21,
+        "group":  "Stok ve Sayım",
+        "text":  "Stok kayıtları (API)",
+        "url":  "stock-items-api",
+        "icon":  "🔌",
+        "color":  "#d7d7d7",
+        "order":  53,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  22,
+        "group":  "Stok ve Sayım",
+        "text":  "Resim yükleme",
+        "url":  "stock-items-upload",
+        "icon":  "📤",
+        "color":  "#d7d7d7",
+        "order":  54,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+                      "SystemAdmin"
+                  ]
+    },
+    {
+        "id":  25,
+        "group":  "Stok ve Sayım",
+        "text":  "Stok sayım raporları",
+        "url":  "stock-items-reports",
+        "icon":  "📄",
+        "color":  "#d7d7d7",
+        "order":  55,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+
+                  ]
+    },
+    {
+        "id":  23,
+        "group":  "Grafikler",
+        "text":  "Stok sayım grafikleri (JS)",
+        "url":  "stock-items-charts-js",
+        "icon":  "📊",
+        "color":  "#d7d7d7",
+        "order":  60,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+
+                  ]
+    },
+    {
+        "id":  24,
+        "group":  "Grafikler",
+        "text":  "Stok sayım grafikleri (ScottPlot)",
+        "url":  "stock-items-charts-scottplot",
+        "icon":  "📊",
+        "color":  "#d7d7d7",
+        "order":  61,
+        "showInMenu":  true,
+        "allowAnonymous":  false,
+        "roles":  [
+
+                  ]
+    }
+]

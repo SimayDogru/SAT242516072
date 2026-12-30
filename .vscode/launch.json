@@ -14,9 +14,9 @@
 
             "preLaunchTask": "BlazorApp: Derle",
 
-            "program": "${workspaceFolder}/BlazorApp/bin/Debug/net8.0/BlazorApp.dll",
+            "program": "${workspaceFolder}/_Other_Projects/BlazorApp/bin/Debug/net8.0/BlazorApp.dll",
 
-            "cwd": "${workspaceFolder}/BlazorApp",
+            "cwd": "${workspaceFolder}/_Other_Projects/BlazorApp",
 
             "args": [],
 
@@ -26,7 +26,7 @@
 
             "launchSettingsProfile": "https",
 
-            "launchSettingsFilePath": "${workspaceFolder}/BlazorApp/Properties/launchSettings.json",
+            "launchSettingsFilePath": "${workspaceFolder}/_Other_Projects/BlazorApp/Properties/launchSettings.json",
 
             "serverReadyAction": {
 
@@ -61,6 +61,40 @@
             "launchSettingsProfile": "https",
 
             "launchSettingsFilePath": "${workspaceFolder}/Projects/BlazorApp00/Properties/launchSettings.json",
+
+            "serverReadyAction": {
+
+                "action": "openExternally",
+
+                "pattern": "\\bNow listening on:\\s+(https://\\S+)"
+
+            }
+
+        },
+
+        {
+
+            "name": "BlazorApp2472",
+
+            "type": "coreclr",
+
+            "request": "launch",
+
+            "preLaunchTask": "BlazorApp2472: Derle",
+
+            "program": "${workspaceFolder}/Projects/BlazorApp2472/bin/Debug/net8.0/BlazorApp2472.dll",
+
+            "cwd": "${workspaceFolder}/Projects/BlazorApp2472",
+
+            "args": [],
+
+            "stopAtEntry": false,
+
+            "console": "internalConsole",
+
+            "launchSettingsProfile": "https",
+
+            "launchSettingsFilePath": "${workspaceFolder}/Projects/BlazorApp2472/Properties/launchSettings.json",
 
             "serverReadyAction": {
 

@@ -35,8 +35,8 @@
     <RowActions Context="student">
         <button type="button"
                 class="btn btn-sm btn-outline-primary"
-                title="Resim yükle / seç"
-                aria-label="Resim yükle veya seç"
+                title="@LJ["Resim yükle / seç"]"
+                aria-label="@LJ["Resim yükle veya seç"]"
                 disabled="@(dbModel.IsBusy || dbModel.HasChanges || student.Id <= 0)"
                 @onclick="() => OpenImageAsync(student)">
             <span aria-hidden="true">🖼️</span>

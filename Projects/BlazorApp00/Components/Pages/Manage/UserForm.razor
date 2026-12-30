@@ -6,7 +6,7 @@
 @if (error is not null)
 {
     <div class="alert alert-danger"
-         role="alert">@error</div>
+         role="alert">@LJ[error]</div>
 }
 
 <EditForm Model="Model"
@@ -18,14 +18,14 @@
         <div class="row g-2">
             <div class="col-sm-6">
                 <label for="user-name"
-                       class="form-label">UserName</label>
+                       class="form-label">@LJ["UserName"]</label>
                 <InputText id="user-name"
                            class="form-control"
                            @bind-Value="Model.UserName" />
             </div>
             <div class="col-sm-6">
                 <label for="user-email"
-                       class="form-label">Email</label>
+                       class="form-label">@LJ["Email"]</label>
                 <InputText id="user-email"
                            type="email"
                            class="form-control"
@@ -33,7 +33,7 @@
             </div>
             <div class="col-12">
                 <label for="user-password"
-                       class="form-label">Password @(Model.Id is null ? "" : "(leave blank to keep unchanged)")</label>
+                       class="form-label">Password @(Model.Id is null ? "" : LJ[LJ["(leave blank to keep unchanged)"].Value].Value)</label>
                 <InputText id="user-password"
                            type="password"
                            autocomplete="new-password"
@@ -42,19 +42,19 @@
             </div>
             <div class="col-12 d-flex gap-3">
                 <label>
-                    <InputCheckbox @bind-Value="Model.EmailConfirmed" /> EmailConfirmed</label>
+                    <InputCheckbox @bind-Value="Model.EmailConfirmed" /> @LJ["EmailConfirmed"]</label>
                 <label>
-                    <InputCheckbox @bind-Value="Model.IsLocked" /> AccountLocked</label>
+                    <InputCheckbox @bind-Value="Model.IsLocked" /> @LJ["AccountLocked"]</label>
             </div>
             <div class="col-12 d-flex gap-2">
                 <button type="submit"
                         class="btn @(Model.Id is null ? "btn-success" : "btn-warning")">
-                    Save
+                    @LJ["Save"]
                 </button>
                 <button type="button"
                         class="btn btn-outline-secondary"
                         @onclick="() => modal.Close()">
-                    Cancel
+                    @LJ["Cancel"]
                 </button>
             </div>
         </div>

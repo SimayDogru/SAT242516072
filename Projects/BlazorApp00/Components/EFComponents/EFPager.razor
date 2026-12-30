@@ -2,7 +2,7 @@
 @using EFClasses
 
 <fieldset disabled="@Model.IsBusy">
-    <label>Sayfa boyutu
+    <label>@LJ["Sayfa boyutu"]
         <select @bind="Model.PageSize" @bind:after="ResizeAsync">
             @foreach (var size in new[] { 5, 10, 20, 50 })
             {
@@ -10,9 +10,9 @@
             }
         </select>
     </label>
-    <button type="button" @onclick="() => GoAsync(Model.PageNumber - 1)" disabled="@(Model.PageNumber <= 1)">Önceki</button>
-    <span>@Model.PageNumber / @Model.TotalPages · @Model.TotalCount kayıt</span>
-    <button type="button" @onclick="() => GoAsync(Model.PageNumber + 1)" disabled="@(Model.PageNumber >= Model.TotalPages)">Sonraki</button>
+    <button type="button" @onclick="() => GoAsync(Model.PageNumber - 1)" disabled="@(Model.PageNumber <= 1)">@LJ["Önceki"]</button>
+    <span>@LJ["Page"].Value @Model.PageNumber / @Model.TotalPages · @Model.TotalCount @LJ["records"].Value</span>
+    <button type="button" @onclick="() => GoAsync(Model.PageNumber + 1)" disabled="@(Model.PageNumber >= Model.TotalPages)">@LJ["Sonraki"]</button>
 </fieldset>
 
 @code

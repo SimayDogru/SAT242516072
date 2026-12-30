@@ -11,7 +11,7 @@
 <XPageTitle Title="Bölümlere ve cinsiyete göre öğrenci sayıları" Subtitle="ScottPlot" />
 
 <button type="button" class="btn btn-primary mb-3" disabled="@dbModel.IsBusy" @onclick="LoadAsync">
-    Yenile
+    @LJ["Yenile"]
 </button>
 
 <XTabControl Label="Grafik türü">
@@ -32,12 +32,12 @@
         </div>
         @if (series.Count == 0)
         {
-            <p role="status">Gösterilecek veri yok.</p>
+            <p role="status">@LJ["Gösterilecek veri yok."]</p>
         }
     </XTabPage>
 </XTabControl>
 
-<h2 class="h5 mt-4">Grafik verileri</h2>
+<h2 class="h5 mt-4">@LJ["Grafik verileri"]</h2>
 <XTable TItem="ChartRow" Model="dbModel" Fields="fields"
         ShowInlineActions="false" ShowFormActions="false" ShowSelection="false" />
 

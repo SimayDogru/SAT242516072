@@ -3,7 +3,7 @@
 <div class="card card-body p-2 my-2 bg-@BackgroundColor bg-opacity-10">
     @* Sıralama alanı ve yönü *@
     <select class="form-select"
-            aria-label="Sıralama alanı ve yönü"
+            aria-label="@LJ["Sıralama alanı ve yönü"]"
             @bind="Model.Pagination.OrderBy"
             @bind:after="() => OnChanged.InvokeAsync()"
             disabled="@Model.IsBusy">

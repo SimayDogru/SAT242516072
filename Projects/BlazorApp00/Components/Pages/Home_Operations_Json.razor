@@ -18,13 +18,13 @@
         </colgroup>
         <thead>
             <tr>
-                <th>Operation</th>
-                <th>Value</th>
-                <th>Localization.Key</th>
-                <th>Localization.Value</th>
-                <th>Color</th>
-                <th>Symbol</th>
-                <th>Çeviri</th>
+                <th>@Texts["Operation"]</th>
+                <th>@Texts["Value"]</th>
+                <th>@Texts["Localization.Key"]</th>
+                <th>@Texts["Localization.Value"]</th>
+                <th>@Texts["Color"]</th>
+                <th>@Texts["Symbol"]</th>
+                <th>@Texts["Translation"]</th>
             </tr>
         </thead>
         <tbody>
@@ -35,7 +35,7 @@
                 var localized = Texts[key];
                 var translated = localized.ResourceNotFound ? defaultValue : localized.Value;
                 <tr>
-                    <td>@operation</td>
+                    <td>@operation.DisplayText(Texts)</td>
                     <td>@operation.ToInt()</td>
                     <td>@key</td>
                     <td>@defaultValue</td>

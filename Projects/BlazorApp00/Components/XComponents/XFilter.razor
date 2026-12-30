@@ -24,7 +24,7 @@
                         @foreach (var option in definition.Options)
                         {
                             <option value="@option.Value">
-                                @definition.Label: @option.Label
+                                @definition.Label: @LJ[option.Label]
                             </option>
                         }
                     </select>
@@ -37,7 +37,7 @@
                     class="btn btn-outline-@UIAction.Filter.Color()"
                     @onclick="() => OnChanged.InvokeAsync()"
                     disabled="@Model.IsBusy">
-                @UIAction.Filter.DisplaySymbolText()
+                @UIAction.Filter.DisplaySymbolText(LJ)
             </button>
         </div>
     </div>

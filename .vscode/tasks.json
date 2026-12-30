@@ -16,7 +16,7 @@
 
                 "build",
 
-                "${workspaceFolder}/BlazorApp/BlazorApp.csproj",
+                "${workspaceFolder}/_Other_Projects/BlazorApp/BlazorApp.csproj",
 
                 "--configuration",
 
@@ -59,6 +59,52 @@
                 "build",
 
                 "${workspaceFolder}/Projects/BlazorApp00/BlazorApp00.csproj",
+
+                "--no-restore",
+
+                "--configuration",
+
+                "Debug",
+
+                "/property:GenerateFullPaths=true",
+
+                "/consoleloggerparameters:NoSummary"
+
+            ],
+
+            "options": {
+
+                "cwd": "${workspaceFolder}"
+
+            },
+
+            "problemMatcher": "$msCompile",
+
+            "group": {
+
+                "kind": "build",
+
+                "isDefault": false
+
+            }
+
+        },
+
+        {
+
+            "label": "BlazorApp2472: Derle",
+
+            "type": "process",
+
+            "command": "dotnet",
+
+            "args": [
+
+                "build",
+
+                "${workspaceFolder}/Projects/BlazorApp2472/BlazorApp2472.csproj",
+
+                "--no-restore",
 
                 "--configuration",
 

@@ -1,0 +1,36 @@
+@page "/Error"
+@using System.Diagnostics
+
+<PageTitle>@LJ["Error"]</PageTitle>
+
+<h1 class="text-danger">@LJ["Error."]</h1>
+<h2 class="text-danger">@LJ["An error occurred while processing your request."]</h2>
+
+@if (ShowRequestId)
+{
+    <p>
+        <strong>@LJ["Request ID:"]</strong> <code>@RequestId</code>
+    </p>
+}
+
+<h3>@LJ["Development Mode"]</h3>
+<p>
+    @LJ["Swapping to"] <strong>@LJ["Development"]</strong> @LJ["environment will display more detailed information about the error that occurred."]
+</p>
+<p>
+    <strong>@LJ["The Development environment shouldn't be enabled for deployed applications."]</strong>
+    @LJ["It can result in displaying sensitive information from exceptions to end users."]
+    @LJ["For local debugging, enable the "]<strong>@LJ["Development"]</strong> @LJ["environment by setting the"] <strong>ASPNETCORE_ENVIRONMENT</strong> @LJ["environment variable to"] <strong>@LJ["Development"]</strong>
+    @LJ["and restarting the app."]
+</p>
+
+@code{
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

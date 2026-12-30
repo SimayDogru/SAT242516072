@@ -5,10 +5,10 @@
 @if (error is not null)
 {
     <div class="alert alert-danger"
-         role="alert">@error</div>
+         role="alert">@LJ[error]</div>
 }
 <fieldset disabled="@busy">
-    <legend class="fs-6">UserRoles</legend>
+    <legend class="fs-6">@LJ["UserRoles"]</legend>
     @foreach (var role in roles)
     {
         <label class="d-block mb-2">
@@ -21,11 +21,11 @@
         <button class="btn btn-warning"
                 disabled="@(!loaded)"
                 @onclick="SaveAsync">
-            Save
+            @LJ["Save"]
         </button>
         <button class="btn btn-outline-secondary"
                 @onclick="() => modal.Close()">
-            Cancel
+            @LJ["Cancel"]
         </button>
     </div>
 </fieldset>

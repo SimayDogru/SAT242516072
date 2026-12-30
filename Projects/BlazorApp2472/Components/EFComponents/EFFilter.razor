@@ -1,0 +1,36 @@
+@typeparam TItem
+@using EFClasses
+
+<fieldset class="card card-body mb-3" disabled="@Model.IsBusy">
+    <legend class="fs-6 fw-semibold mb-2">@LJ["Filtre"]</legend>
+    <div class="row g-2 align-items-end">
+        <label class="col-12 col-md-4">
+            <span class="form-label">@LJ["Filtre alanı"]</span>
+            <select class="form-select" aria-label="@LJ["Filtre alanı"]" @bind="Model.FilterProperty">
+                @foreach (var column in Model.Columns.Where(column => column.Filterable))
+                {
+                    <option value="@column.Property">@LJ[column.Title]</option>
+                }
+            </select>
+        </label>
+        <label class="col-12 col-md-6">
+            <span class="form-label">@LJ["Filtre değeri"]</span>
+            <input class="form-control" aria-label="@LJ["Filtre değeri"]" @bind="Model.FilterValue" />
+        </label>
+        <div class="col-12 col-md-2">
+            <button type="button" class="btn btn-outline-primary w-100" @onclick="FilterAsync">@LJ["Listele"]</button>
+        </div>
+    </div>
+</fieldset>
+
+@code
+{
+    [Parameter, EditorRequired] public EFModel<TItem> Model { get; set; } = default!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private Task FilterAsync()
+    {
+        Model.PageNumber = 1;
+        return OnChanged.InvokeAsync();
+    }
+}

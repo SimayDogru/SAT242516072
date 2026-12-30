@@ -1,0 +1,39 @@
+name: blazorapp2472
+
+x-site: &site
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: blazorapp2472:local
+  restart: unless-stopped
+  environment: &site-environment
+    ASPNETCORE_ENVIRONMENT: Production
+    ASPNETCORE_HTTP_PORTS: "8080"
+    HttpsRedirection__Enabled: "false"
+    ExternalFileStorage__RootPath: Files
+    Api__BaseUrl: http://localhost:8080/
+
+services:
+  A:
+    <<: *site
+    container_name: blazorapp2472-A
+    ports:
+      - "127.0.0.1:8072:8080"
+    volumes:
+      - ../../Files/BlazorApp2472A:/app/Files
+    environment:
+      <<: *site-environment
+      Site__Name: "Depo Raf Sayım ve Yönetim Sistemi - A"
+      ConnectionStrings__DefaultConnection: ${BLAZORAPP2472_CONNECTION_STRING:?Set BLAZORAPP2472_CONNECTION_STRING in .env}
+
+  B:
+    <<: *site
+    container_name: blazorapp2472-B
+    ports:
+      - "127.0.0.1:8073:8080"
+    volumes:
+      - ../../Files/BlazorApp2472B:/app/Files
+    environment:
+      <<: *site-environment
+      Site__Name: "Depo Raf Sayım ve Yönetim Sistemi - B"
+      ConnectionStrings__DefaultConnection: ${BLAZORAPP2472B_CONNECTION_STRING:?Set BLAZORAPP2472B_CONNECTION_STRING in .env}
