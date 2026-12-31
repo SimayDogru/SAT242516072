@@ -1,0 +1,13 @@
+BLAZORAPP72 — KULLANICI KILAVUZU
+
+Uygulama rafları ve bu raflardaki stok kayıtlarını izlemek için hazırlanmıştır. Ana veriler Raf (Shelf) ve Stok Kalemi (StockItem) kayıtlarıdır.
+
+UYGULAMA BÖLÜMLERİ
+- Raflar: kayıtları listeleme ve yönetme.
+- Stok kalemleri: ad, SKU, adet, sayım, kritik miktar ve raf bilgisini izleme.
+- API ve EF ekranları: aynı alanların farklı veri erişimi örnekleri.
+- Rapor, grafik ve log ekranları: görüntüleme/çıktı alma.
+- Yönetim: kullanıcı, menü ve dil ayarları.
+
+ÖNEMLİ
+Ekranların kullanılabilirliği veritabanı şeması, kullanıcı yetkisi ve yerel ayarlara bağlıdır. Bu kılavuz, canlı kurulumda başarılı giriş veya işlem yapılmış olduğunu ileri sürmez.

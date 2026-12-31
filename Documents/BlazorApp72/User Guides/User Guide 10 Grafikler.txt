@@ -1,0 +1,5 @@
+GRAFİKLER
+
+Uygulamada /stock-items-charts-js ve /stock-items-charts-scottplot ekranları bulunur. İlki JavaScript tabanlı grafik ekranı; ikincisi ScottPlot kullanan ekran örneğidir.
+
+Grafiğin boş görünmesi, sayım verisinin olmaması veya veri sorgusunun sonuç döndürmemesiyle ilgili olabilir. Önce stok kayıtlarının bulunduğunu ve sayım alanlarının dolu olduğunu kontrol edin. Grafik görseli tek başına kayıt güncellemez.

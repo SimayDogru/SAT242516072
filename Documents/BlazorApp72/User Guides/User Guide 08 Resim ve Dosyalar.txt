@@ -1,0 +1,5 @@
+STOK GÖRSELİ
+
+Projede stok görseli yükleme ekranı /stock-items-upload yolunda bulunur. Başarılı yüklemeden sonra görsel yolu stok kaydındaki ImagePath alanıyla ilişkilendirilir ve dış dosya servisinde /uploads/... adresi kullanılır.
+
+Dosyanın izin verilen tür ve boyut sınırı uygulama ayarına bağlıdır. Yükleme sırasında hata olursa sayfada gösterilen mesajı not edin; dosya alanı yazılabilir ve uygulama yapılandırmasında doğru olmalıdır. Dosya yolunu elle değiştirmeyin.

@@ -1,0 +1,8 @@
+SAYIM ALANLARI
+
+- Mevcut miktar: sistemde kayıtlı Quantity değeri.
+- Sayılan miktar: CountedQuantity alanı; boş olabilir.
+- Kritik stok sınırı: MinimumQuantity.
+- Sayım durumu: bekliyor, tamam veya fark var.
+
+Uygulama modeli bu değerleri saklar. Sayım sırasında hangi alanın güncelleneceği, kullanılan ekranın iş akışına bağlıdır. Değerler uyuşmuyorsa önce SKU ve raf bilgisini doğrulayın; kayıt kaydetme sonucunu kontrol edin.

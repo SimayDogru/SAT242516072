@@ -1,0 +1,8 @@
+YÜKLEME BİLEŞENLERİ
+Ekranlar /stock-items-upload ve /stock-items sayfası üzerinden yükleme akışlarını sunar. Core/FileStorage içinde UploadFileService, FileUploadStore, StockItemImageService ve EntityImageService bulunur.
+
+DEPOLAMA
+Dış depolama servisi /uploads/{göreli-yol} adresi üretir ve StaticFiles altından sunar. ImagePath veritabanında URL/yol bilgisidir; dosya içeriği ayrı dosya alanında kalır.
+
+İŞLETİM NOTLARI
+Dosya uzantısına güvenerek dosya türünü kabul etmeyin. Yapılandırılan kök klasör yazma izni, alan sınırı ve yedekleme kapsamı kontrol edilmelidir. Silme/güncelleme akışında hem dosya hem entity kaydının tutarlılığı değerlendirilmelidir.

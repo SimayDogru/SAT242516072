@@ -1,0 +1,11 @@
+DOSYA YAPISI
+Core/FileStorage/ExternalFileStorageService kalıcı dosya kökünü yapılandırmadan belirler; StaticFiles, App_Data ve Languages alt klasörlerini yönetir. Varsayılan site yolu yapılandırmaya bağlıdır; klasörün gerçek konumunu uygulama ayarından doğrulayın.
+
+STATİK DOSYA ADRESİ
+Dış dosya servisi statik içeriği /uploads yolu altında sunar. Yol doğrulaması kök klasör dışına çıkış denemelerini reddeder. EntityImageService ve StockItemImageService stok görselinin entity ile ilişkilendirilmesinde kullanılır.
+
+İLK VERİ
+InitData içindeki JSON kaynakları hedefte dosya yoksa kopyalanır. Mevcut kalıcı dosyalar başlangıç kopyalamasıyla üzerine yazılmaz. Bu nedenle ilk kurulum ve daha önce başlatılmış klasör aynı içerik garantisini vermez.
+
+DAĞITIM
+Dosya kökünün yazılabilir olduğunu, yedekleme kapsamını ve birden fazla uygulama örneğinin aynı dosyaları kullanıp kullanmadığını dağıtım ortamında ayrıca kontrol edin.

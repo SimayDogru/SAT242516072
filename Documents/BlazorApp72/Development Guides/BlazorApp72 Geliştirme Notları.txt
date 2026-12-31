@@ -1,0 +1,16 @@
+BLAZORAPP72 — GELİŞTİRME NOTLARI
+
+KAPSAM
+Bu klasör, depo rafı ve stok kalemi sayımı için Blazor Server uygulamasının kaynak koduna dayalı notları içerir. Öğrenci: Simay Doğru — 242516072.
+
+KAYNAK HARİTASI
+1. Projects/BlazorApp72: web projesi, UI, controller ve servisler.
+2. DbScripts/BlazorApp72: SQL şema/prosedür ve bakım betikleri.
+3. Files: uygulama dosya alanı; alt klasör yapılandırmadan türetilir.
+4. Documents/BlazorApp72: geliştirme ve kullanıcı belgeleri, rapor, sunum ve veri modeli diyagramı.
+
+İŞ AKIŞI
+Shelf rafı tanımlar; StockItem bir rafı seçer, SKU ve stok/sayım değerlerini taşır. Kullanıcı raf/stok ekranlarında kayıtları görüntüler; EF ve API tabanlı sayfalar farklı erişim örnekleri sunar. Raporlar seçimden PDF/CSV çıktı üretir. İki grafik yaklaşımı ve üç log görüntüleme kanalı da projede yer alır.
+
+DOĞRULAMA DURUMU
+Bu belgeler mevcut kaynak ağacındaki route, sınıf ve yapılandırma adlarını inceler. SQL Server bağlantısı, kullanıcıyla oturum açma, dosya yükleme, rapor indirme ve Docker çalıştırması bu çalışma sırasında uygulamada elle test edilmedi. Kullanıcıya teslimden önce bu maddeler yerel ortamda kontrol edilmelidir.

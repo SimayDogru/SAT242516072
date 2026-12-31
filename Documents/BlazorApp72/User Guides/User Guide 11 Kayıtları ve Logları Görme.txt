@@ -1,0 +1,5 @@
+LOG EKRANLARI
+
+Uygulama veritabanı logu (/logs_db), dosya logu (/logs_file) ve trigger logu (/logs_trigger) sayfalarını içerir. Bu sayfalar tanılama içindir; erişiminiz rol/menü yetkisine bağlıdır.
+
+Hata yaşandığında saati, ekran yolunu, işlem adını ve kullanıcıya görünen mesajı not edin. Loglarda hassas bilgi bulunabileceğinden çıktıları herkese açık yerde paylaşmayın.

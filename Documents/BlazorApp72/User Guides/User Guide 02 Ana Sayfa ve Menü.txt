@@ -1,0 +1,11 @@
+ANA SAYFA
+
+Uygulamayı açtığınızda ana ekrandan raf, stok, rapor ve grafik sayfalarına geçebilirsiniz. Yan menüde görünmeyen bir ekran rol/menü ayarına bağlı olabilir.
+
+DOĞRUDAN SAYFA ADRESLERİ
+Raflar: /shelves, /shelves-api, /ef-shelves.
+Stok: /stock-items, /stock-items-api, /stock-items-modals, /stock-items-upload.
+Rapor ve grafik: /stock-items-reports, /stock-items-charts-js, /stock-items-charts-scottplot.
+Yönetim: /manage/users, /manage/nav-menu-items, /manage/languages.
+
+Not: Giriş yapılmamış veya yetkisiz kullanıcıda bazı sayfalar açılmaz.

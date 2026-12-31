@@ -1,0 +1,9 @@
+SIK GÖRÜLEN DURUMLAR
+
+Port zaten kullanımda: aynı uygulamanın başka örneğini kapatın veya yerel profile ait port ayarını kontrol edin. Kaynak launch profile HTTPS 7272 ve HTTP 5272 tanımlar. Docker portları farklı olabilir.
+
+Veritabanına bağlanamıyor: SQL Server hizmeti, hedef sunucu/port, DB adı ve kimlik bilgilerini yerel ortamda kontrol edin. Bağlantı dizesini ekran görüntüsünde veya paylaşım mesajında yayımlamayın.
+
+Kayıt 400 dönüyor: form doğrulamasını, SKU/ad alanlarını, adetlerin negatif olmadığını ve raf seçimini kontrol edin.
+
+Giriş olmuyor: Identity veritabanı ve hesap durumunu yöneticiden kontrol edin. Bu kılavuz ortak test hesabı vermez.

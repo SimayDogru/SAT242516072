@@ -1,0 +1,5 @@
+ALTERNATİF EKRANLAR
+
+Proje raf ve stok işlemleri için API tabanlı ve EF tabanlı ekranlar içerir. Raflar: /shelves-api ve /ef-shelves; stok: /stock-items-api ve /ef-stock-items.
+
+Bu sayfalar aynı veri kümesini farklı erişim yöntemleriyle gösterir. Birinde yapılan kaydın diğerinde görünmesi için ortak veritabanına başarıyla yazılmış olması gerekir. Sayfa başlığını kontrol edin; ekran türü ve form davranışı farklı olabilir.

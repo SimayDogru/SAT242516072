@@ -1,0 +1,9 @@
+DEV GUIDE KULLANIMI
+
+Bu klasör kaynak koduna yönelik konu bazlı notlar sunar. Rehberlerin kapsamı BlazorApp72 depo raf ve stok sayım uygulamasıdır.
+
+ÖNERİLEN OKUMA SIRASI
+01 Proje yapısı → 02 Entity ve sayım modeli → 03 Veritabanı/EF → 04 ortak bileşenler → 05 modal akışı → 06 kalıcılık/dosya → 07 kimlik ve yetki → 08 navigasyon → 09 yerelleştirme → 10–11 API → 12 yükleme → 13 rapor → 14 grafik → 15 loglama → 16 Docker/bakım.
+
+KAYNAK KONTROLÜ
+Her açıklamada belirtilen yol proje köküne göredir. Uygulamanın test edildiğini veya veritabanının hazır olduğunu göstermez. Kaynak güncellendiğinde ilgili notları yeniden gözden geçirin. Hesap bilgisi ve tam bağlantı dizesini belgeye eklemeyin.

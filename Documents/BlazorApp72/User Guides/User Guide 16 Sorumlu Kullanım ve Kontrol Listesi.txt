@@ -1,0 +1,10 @@
+İŞLEM SONU KONTROL
+
+- Ürün adı ve SKU doğru mu?
+- Ürün doğru rafa bağlı mı?
+- Mevcut, sayılan ve minimum miktar doğru mu?
+- Kaydetme sonrası ekranda sonuç mesajı görüldü mü?
+- Rapor indirildiyse içinde doğru satırlar var mı?
+
+İŞLETİM
+Bu proje kaynak kodu ve yerel yapılandırmaya dayanır. Uygulama, veritabanı, Docker, e-posta servisi ve yükleme klasörünün hazırlığı makineye göre değişir. Bir sorun için proje yöneticisine ekran yolu ve hata saatini iletin; parola, token veya tam bağlantı dizesi göndermeyin.

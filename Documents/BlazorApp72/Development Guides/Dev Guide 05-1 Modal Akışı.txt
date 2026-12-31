@@ -1,0 +1,8 @@
+MODAL SERVİSİ
+Core/Modals altında ModalService, ModalRequest, ModalResult ve ModalOptions bulunur. Servis Program.cs içinde kaydedilmiştir. Raf modalı /shelves, stok kalemi modal örneği /stock-items-modals yollarındadır.
+
+AKIŞ
+Ekran bir modal isteği oluşturur; modal bileşeni veri girişini yürütür; sonuç çağıran ekrana döner. Kaydetme, iptal ve doğrulama sonucunu ayrı ele alın. Modalın kapanması, verinin veritabanına yazıldığı anlamına tek başına gelmez.
+
+BAĞLANTILI KAYNAKLAR
+Core/Modals, Components/Shared içindeki modal görünümü ve Components/Pages/Inventory altındaki modal sayfaları. Yeni modalda form doğrulama mesajlarının görünürlüğünü ve başarısız servis sonucunun kullanıcıya aktarılmasını gözden geçirin.

@@ -1,0 +1,5 @@
+KULLANICI YÖNETİMİ
+
+Kullanıcı yönetimi /manage/users sayfasında bulunur. Yönetici yetkisi olmadan bu ekran görünmeyebilir. Kullanıcı/rol değişikliklerini yalnızca yetkili kişi yapmalıdır.
+
+Bir kullanıcı menüyü göremiyorsa hesabın rolünü ve ilgili menü izinlerini yöneticiden kontrol etmesini isteyin. Bir sayfanın menüde gizli olması, erişim politikasının değiştirilebileceği anlamına gelmez.

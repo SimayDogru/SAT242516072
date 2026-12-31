@@ -1,0 +1,8 @@
+DENETLEYİCİLER
+Shelf ve StockItem denetleyicileri entity API servislerine bağlanır. FilesController ve UploadFileService dosya yükleme hattında yer alır. Program.cs controller endpoint'lerini MapControllers ile eşler.
+
+İSTEK DOĞRULAMA
+API sözleşmelerinde gerekli alan, sayısal aralık ve ilişki bütünlüğü denetlenmelidir. Uygulama logunda kişisel veya erişim bilgilerini yazdırmayın. Dosya yüklemede boyut, tür ve kayıt ilişkilendirmesini kontrol edin.
+
+HATA AYIKLAMA
+İstemci 400 döndürdüğünde hata gövdesindeki alan doğrulamasını, istemci gönderim şeklini ve stored procedure parametrelerini beraber kontrol edin. Bu belge belirli bir endpoint çağrısının başarıyla çalıştığını beyan etmez.

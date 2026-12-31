@@ -1,0 +1,8 @@
+RAPOR SINIFLARI
+Core/Reports altında Report, ReportColumn, ReportRenderer, ShelfReport ve StockItemReport bulunur. Rapor ekranı /stock-items-reports rotasındadır.
+
+ÇIKTI
+ReportRenderer PDF ve CSV baytları üretir. StockItemReport seçilen stok kayıtları için resim, Id, ad, SKU, mevcut/sayılan miktar, kritik stok sınırı ve raf bilgisi kolonlarını tanımlar. ShelfReport raf Id ve ad kolonlarını tanımlar.
+
+GÖZDEN GEÇİRME
+Seçilen kayıtların yetki kapsamı, boş değer gösterimi ve CSV karakter kodlaması kullanıcı arayüzüyle beraber incelenmelidir. Rapor dosyasının dışa aktarımı runtime ortamında ayrıca doğrulanmalıdır.

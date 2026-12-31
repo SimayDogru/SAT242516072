@@ -1,0 +1,5 @@
+MODAL KULLANIMI
+
+Raf modalı /shelves, stok modal örneği /stock-items-modals yolundadır. Modalda alanları doldurun, doğrulama uyarılarını düzeltin ve kaydetme sonucunu bekleyin. İptal, veriyi kaydetmeden pencereyi kapatmalıdır.
+
+Bir form kapanmadan önce hata mesajı görünüyorsa modalı kapatıp yeniden açmak yerine mesajı okuyun; bağlantı ve zorunlu raf seçimi gibi nedenleri kontrol edin.

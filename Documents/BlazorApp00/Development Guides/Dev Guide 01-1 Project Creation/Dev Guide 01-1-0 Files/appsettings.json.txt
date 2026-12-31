@@ -1,0 +1,6 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "SET_LOCALLY; do not place credentials in Documents or source control"
+  },
+  "AllowedHosts": "*"
+}

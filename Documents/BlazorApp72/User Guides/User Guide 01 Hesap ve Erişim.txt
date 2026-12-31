@@ -1,0 +1,9 @@
+HESAPLA ERİŞİM
+
+Uygulamada Identity tabanlı hesap ekranları bulunur. Login, kayıt/şifre yönetimi bileşenleri Components/Account/Pages içindedir; ayrıca /auth uygulama ekranı tanımlanmıştır.
+
+İLK GİRİŞ
+Kurulum yöneticisinin verdiği hesapla giriş yapın. Bu doküman varsayılan kullanıcı adı veya parola sağlamaz. Giriş kabul edilmiyorsa uygulamanın doğru veritabanına bağlandığını ve Identity şemasının hazır olduğunu yöneticiden kontrol edin.
+
+ERİŞİM SORUNU
+Kullanıcı hesabı bulunmaması, e-posta onayı/Identity yapılandırması, rol veya menü yetkisi erişimi etkileyebilir. Bir hata ekranını aşmak için yetki denetimini kapatmayın.

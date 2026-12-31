@@ -1,0 +1,11 @@
+KİMLİK
+Uygulama ASP.NET Core Identity bileşenlerini kullanır. Account ekranları Components/Account/Pages altındadır. Program.cs Identity servislerini ve ek kimlik endpoint'lerini kaydeder.
+
+UYGULAMA YETKİSİ
+Core/Authorization/OperationAuthorization, Core/IdentityManagement/UserAccessService ve UserAdministrationService, Core/Navigation içindeki dinamik menü yetki bileşenleri erişim akışının parçalarıdır. /manage/users ve ilişkili kullanıcı/yetki ekranları kaynakta tanımlıdır.
+
+GÜVENLİK SINIRI
+Menü öğesini gizlemek tek başına API veya veri işlemini korumaz. Bir yetki eklenirken sunucu tarafındaki controller/service koşullarını ve ilgili navigation policy/attribute kullanımını da inceleyin.
+
+YEREL KURULUM
+Hazır kullanıcı/parola varsaymayın. Identity tabloları ve kullanıcı kayıt akışı hedef veritabanında doğru olmalıdır. Bu paket herhangi bir giriş bilgisini veya canlı erişim doğrulamasını iddia etmez.

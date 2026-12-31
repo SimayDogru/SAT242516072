@@ -1,0 +1,17 @@
+DOMAIN MODELİ
+Depo alanı iki iş varlığı etrafında kuruludur: raf (Shelf) ve stok kalemi (StockItem).
+
+SHELF
+Core/Entities/Inventory/Shelf.cs içinde tanımlanır. Ad alanı zorunludur ve 1–100 karakter aralığındadır. Bir rafın StockItems koleksiyonu vardır.
+
+STOCK ITEM
+Core/Entities/Inventory/StockItem.cs içinde tanımlanır. Name zorunlu (1–100), Sku zorunlu (1–50), Quantity, CountedQuantity ve MinimumQuantity sıfır veya daha büyük olacak şekilde doğrulanır. ShelfId zorunlu yabancı anahtar, ImagePath ise isteğe bağlı resim yoludur.
+
+SAYIM DURUMU
+Core/Enums/CountStatus.cs: NotCounted=0 (sayım bekliyor), Counted=1 (sayım tamam), Discrepancy=2 (fark var). Sayılan adet ile mevcut adet arasındaki farkın nasıl işaretleneceği işlemi yapan akışın sorumluluğudur; enum yalnızca durum değerlerini tanımlar.
+
+İLİŞKİ
+Bir Shelf birden fazla StockItem içerebilir. Her stok kaleminin tek ShelfId alanı bulunur. EF eşlemesi Core/DbContexts/XDbContext.cs içindedir.
+
+DEĞİŞİKLİK YAPARKEN
+Bir alan eklenirse entity doğrulaması, API sözleşmeleri, SQL şeması/prosedürleri, form alanları, rapor ve ilgili yerelleştirme kaynaklarını birlikte gözden geçirin. Bu klasör yalnızca dokümantasyondur; kaynak kod değişikliği yapmaz.

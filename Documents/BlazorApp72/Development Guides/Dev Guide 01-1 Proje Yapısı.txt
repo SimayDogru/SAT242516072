@@ -1,0 +1,17 @@
+AMAÇ
+Bu not, BlazorApp72 kaynak ağacının nereden okunacağını ve çalıştırma yapılandırmasının hangi dosyalarda bulunduğunu gösterir.
+
+ANA NOKTALAR
+- Uygulama projesi: Projects/BlazorApp72/BlazorApp72.csproj
+- Web başlangıcı ve servis kayıtları: Projects/BlazorApp72/Program.cs
+- Razor ekranları: Projects/BlazorApp72/Components/Pages
+- Ortak uygulama servisleri ve modeller: Projects/BlazorApp72/Core
+- API denetleyicileri: Projects/BlazorApp72/Controllers
+- SQL betikleri: DbScripts/BlazorApp72
+- Uygulamaya ait kalıcı ve statik dosyalar: kökteki Files klasörü; gerçek alt yol appsettings yapılandırmasına bağlıdır.
+
+BAŞLATMA
+Depo kökünden dotnet run --project Projects/BlazorApp72/BlazorApp72.csproj komutu kullanılabilir. launchSettings.json profili HTTPS 7272 ve HTTP 5272 adreslerini tanımlar. Bu değerler yerel profildeki yapılandırmadır; başka bir makinede port çakışması veya farklı profil seçimi sonucu değiştirebilir.
+
+KAYNAKTA DOĞRULAMA
+Proje adını csproj, URL'leri Properties/launchSettings.json, başlangıç akışını Program.cs dosyasında kontrol edin. Bu belge uygulamanın çalıştırıldığına dair bir test kaydı değildir.

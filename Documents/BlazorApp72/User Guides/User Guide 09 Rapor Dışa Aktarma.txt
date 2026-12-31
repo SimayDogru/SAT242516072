@@ -1,0 +1,8 @@
+RAPOR
+
+Rapor ekranı /stock-items-reports adresindedir. Stok veya raf raporunda hangi kayıtların seçildiğini kontrol edin. Kodda PDF ve CSV üretimi tanımlanmıştır.
+
+İŞLEM
+1. Rapor sayfasını açın. 2. İstenen satırları/filtreleri seçin. 3. Çıktı biçimini seçin. 4. İndirilen dosyayı açıp adet, SKU ve raf değerlerini gözden geçirin.
+
+İndirme düğmesi görünmüyor veya rapor oluşmuyorsa seçili kayıt, erişim izni, veritabanı bağlantısı ve tarayıcı indirme ayarlarını kontrol edin.

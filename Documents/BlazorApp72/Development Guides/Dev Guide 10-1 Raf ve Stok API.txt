@@ -1,0 +1,11 @@
+API TANIMLARI
+ShelfApiDefinition route'u api/shelves; StockItemApiDefinition route'u api/stock-items olarak tanımlar. Controller'lar Controllers/ShelvesController.cs ve StockItemsController.cs dosyalarındadır.
+
+PROSEDÜR BAĞLANTILARI
+Raf API'si Warehouse.Sp_Get_Shelves / Warehouse.Sp_Set_Shelves; stok API'si Warehouse.Sp_Get_StockItems / Warehouse.Sp_Set_StockItems kullanır. API ekran rotaları /shelves-api ve /stock-items-api'dir.
+
+SÖZLEŞME
+StockItem girdisinde ad, SKU, adetler, sayım durumu ve ShelfId bulunur. Sunucu doğrulaması zorunlu alanları, sayısal aralıkları ve raf ilişkisinin geçerliliğini korumalıdır. UI mesajları 400 yanıtını anlaşılır şekilde göstermelidir.
+
+DEĞİŞİKLİK
+Route, input/row tipi, API definition alan listesi, SQL prosedürü ve ekran formu bir sözleşmenin parçalarıdır. Sadece Razor ekranı değiştirmek yeterli olmaz.

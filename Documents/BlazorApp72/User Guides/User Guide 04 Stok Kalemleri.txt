@@ -1,0 +1,9 @@
+STOK KAYDI
+
+Stok kalemi formunda ürün adı, SKU, mevcut miktar, sayılan miktar, minimum miktar ve depo rafı bulunur. Ürün adı, SKU ve raf seçimi zorunludur. Adet alanları sıfırdan küçük olamaz.
+
+SAYIM DURUMU
+Bekliyor, tamam ve fark var değerleri 0/1/2 durumlarına karşılık gelir. Sayılan miktarı girerken doğru ürün ve rafı seçtiğinizden emin olun.
+
+LİSTELER
+Ana stok listesi /stock-items; API sürümü /stock-items-api; EF ekranı /ef-stock-items; modal örneği /stock-items-modals yolundadır. Form alanları ve erişim yetkisi ekran türüne göre değişebilir.

@@ -1,0 +1,8 @@
+MENÜ YAPISI
+Core/Navigation altında NavMenuItem, NavMenuService ve NavMenuAuthorizationPolicyProvider bulunur. Yönetim ekranı /manage/nav-menu-items yolundadır.
+
+ROUTE İLİŞKİSİ
+Razor sayfalarındaki @page değerleri gerçek URL'leri belirler. Menüde görünen öğe URL ve erişim politikasına bağlanabilir. Menü verisini değiştirmek, Razor route'u otomatik olarak üretmez; route'un kaynakta bulunması gerekir.
+
+YETKİ KONTROLÜ
+NavMenuAuthorize attribute/policy kullanan ekranlar sunucu tarafı kontrol içerir. Yeni sayfada route, menü kaydı ve yetki tanımı birlikte gözden geçirilmelidir. Yönetim erişimi uygulama veritabanındaki kullanıcı/yetki durumuna bağlıdır.

@@ -1,0 +1,15 @@
+VERİ KATMANLARI
+Program.cs iki SQL Server erişim yolunu yapılandırır: ApplicationDbContext (Identity) ve XDbContext (depo varlıkları). XDbContext içinde Warehouse.Shelf, Warehouse.StockItem tabloları; ayrıca dbo.Logs ve dbo.Logs_Trigger eşlemeleri bulunur.
+
+İLİŞKİ VE KISITLAR
+StockItem.ShelfId, Shelf.Id alanına FK_StockItem_Shelf kısıtıyla bağlanır. Model yapılandırması silme davranışını Cascade olarak tanımlar. Şema betiği ve çalışan veritabanı mutlaka aynı sürümde olmalıdır.
+
+İKİ ERİŞİM TARZI
+- EF ekranları entity context/EF erişim akışını kullanır.
+- API servisleri Warehouse.Sp_Get_Shelves, Warehouse.Sp_Set_Shelves, Warehouse.Sp_Get_StockItems ve Warehouse.Sp_Set_StockItems prosedür adlarını kullanır.
+
+BETİKLER
+DbScripts/BlazorApp72 içindeki dosyalar şema, prosedür, kimlik, log, rapor/grafik desteği ve bakım senaryoları için ayrılmıştır. Betikleri körlemesine toplu çalıştırmayın: açıklamalarını okuyun, hedef veritabanını ve ön koşulları doğrulayın, önce yedek alın. Seed betikleri veri ekleyebilir.
+
+BAĞLANTI BİLGİSİ
+Gerçek bağlantı ayarını appsettings.Development.json / appsettings.json ve ortam değişkenlerinde inceleyin. Paylaşılan dokümana parola veya bağlantı dizesinin tamamını kopyalamayın.

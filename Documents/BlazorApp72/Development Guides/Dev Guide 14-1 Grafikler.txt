@@ -1,0 +1,8 @@
+GRAFİK EKRANLARI
+Stok/sayım grafikleri için iki ekran tanımlıdır: /stock-items-charts-js ve /stock-items-charts-scottplot. İlgili bileşenler Components/Pages/Inventory altındadır. ScottPlotChartService Core/Charts içindedir.
+
+KARŞILAŞTIRMA
+JS ekranı tarayıcı grafik bileşenlerini, ScottPlot ekranı sunucu tarafı grafik üretim servislerini kullanır. Veri sorgusu, eksen etiketleri ve boş sonuç durumunu her ekranda ayrı kontrol edin.
+
+DEĞİŞİKLİK
+Grafik ekranının DTO/seri sözleşmesi ile sayım durumu değerleri 0, 1 ve 2 eşleşmelidir. ChartSeriesExtensions ve Core/Charts sınıfları ortak veri dönüşümü için incelenebilir.

@@ -1,0 +1,5 @@
+MENÜ ÖĞELERİ
+
+Menü yönetimi /manage/nav-menu-items rotasındadır. Menü öğesinde başlık, URL ve erişim davranışı önemlidir. URL'yi değiştirmeden önce karşılık gelen sayfanın route'unu doğrulayın.
+
+Menüyü değiştirme yetkisi yoksa yöneticiye başvurun. Menü ayarlarının yanlış yapılması erişilebilir bir sayfayı menüden kaldırabilir; sunucu tarafı güvenliği ayrıca korunmalıdır.

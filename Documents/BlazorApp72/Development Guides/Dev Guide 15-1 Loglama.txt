@@ -1,0 +1,8 @@
+LOG KANALLARI
+Üç görüntüleme rotası bulunur: /logs_db (veritabanı), /logs_file (dosya) ve /logs_trigger (tetikleyici kaydı). Core/Logging altında DbLogger, FileLogger, LogService ve LogReader yer alır.
+
+VERİTABANI
+XDbContext eşlemesinde dbo.Logs ve dbo.Logs_Trigger bulunur. DbLogger ve ilgili SQL betikleri birlikte değerlendirilmelidir. FileLogger ayrı dosya kayıt kanalıdır.
+
+İÇERİK
+Loglar hata ayıklamada yararlıdır; şifre, token, tam bağlantı dizesi veya kişisel verileri loglamayın. Log dizininin erişim ve saklama süresi ortam politikasıyla uyumlu olmalıdır.

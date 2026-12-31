@@ -1,0 +1,8 @@
+KAYNAK TÜRLERİ
+Core/Resources içindeki ResourceX.resx ve dil varyantları RESX tabanlı metinleri; InitData/Languages ve Core/Localization JSON uçları JSON tabanlı yerelleştirme akışını destekler. Program.cs her iki endpoint eşlemesini de içerir.
+
+YÖNETİM
+/ manage/languages değil, gerçek route /manage/languages (Components/Pages/Manage/Languages.razor) sayfasıdır. Dil yönetim servisi ve dosya servisi Core/Localization altındadır.
+
+YENİ METİN EKLERKEN
+UI metninin kaynak anahtarını ve ilgili kültür karşılıklarını tamamlayın. RESX ve JSON mekanizmalarının aynı kaydı otomatik olarak senkronize ettiğini varsaymayın. Varsayılan kültür ve çerez davranışını ilgili servis ayarlarından doğrulayın.

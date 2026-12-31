@@ -1,0 +1,27 @@
+BLAZORAPP72 — TESLİM UYARLAMA VE KONTROL PLANI
+Öğrenci numarası: 242516072
+Son güncelleme: 31.12.2026
+
+Kapsam: Bu plan SAT242516072_ODEV teslim kopyasını izler. Kişisel proje adı, öğrenci numarasının son iki hanesine göre BlazorApp72'dir. Asıl çalışma klasörü ayrı tutulur.
+
+1. Klasör ve dosya düzeni
+[x] Teslim kopyası SAT242516072_ODEV adıyla ayrı hazırlanmıştır.
+[x] Projects altında BlazorApp00 örnek projesi ve BlazorApp72 kişisel projesi bulunur.
+[x] .vscode görevleri ve çalıştırma profilleri yalnızca BlazorApp00 ve BlazorApp72 projelerine gider.
+[x] DbScripts, Documents, Files, Projects, .gitignore, global.json, Git Commands.txt, Workspace Structure.txt ve iki çalışma planı kökte/uygun konumda bulunur.
+[x] Teslim kopyasına .git, .vs, bin, obj, .env veya arşiv proje klasörleri eklenmemiştir.
+[x] Files altındaki video dosyaları çıkarılmıştır; büyük görsel bulunmamıştır.
+
+2. Belgeler ve veritabanı
+[x] BlazorApp72 geliştirme ve kullanıcı belgeleri güncel proje yapısına göre yerleştirilmiştir.
+[x] BlazorApp72 son raporu, sunumu ve diyagram PDF'i Documents/BlazorApp72/Reports & Presentations veya proje belgeleri altında bulunur.
+[x] BlazorApp72_Schema_20261231_0026.sql adıyla güncel şema betiği hazırlanmıştır. Betik iki EF Core bağlamının migrasyon DDL'sini, altı yordamı ve iki günlük trigger'ını kapsar; uygulama kayıtlarını dışa aktarmaz.
+[x] Kişisel parolalar teslim ayarlarından çıkarılmış; yerel sırlar User Secrets veya .env ile sağlanır.
+
+3. Derleme ve dış teslim
+[x] Teslim kopyasındaki Projects/BlazorApp72 restore edilip derlenmiştir: 0 uyarı, 0 hata.
+[x] ZIP oluşturulmuş ve 20 MB sınırının altında olduğu doğrulanmıştır.
+[ ] SQL Server'a bağlanma ve uygulamanın ekranlarını canlı veritabanında elle kontrol etme.
+[ ] Güncel depo değişikliklerini gözden geçirip GitHub'a gönderme ve Teams'e ZIP yükleme.
+
+Not: Bu hazırlık ortamından SQL Server'a bağlantı kurulamadığı için uygulama/veritabanı etkileşimi elle doğrulanmış sayılmaz.

@@ -1,0 +1,8 @@
+RAF İŞLEMLERİ
+
+Raf adı depodaki konumu tanımlar. Yeni raf oluştururken zorunlu raf adını girin; uygulama modelinde ad 1–100 karakter olarak doğrulanır. Raf listesi /shelves, API örneği /shelves-api, EF örneği /ef-shelves yolundadır.
+
+İŞ AKIŞI
+1. Raf listesini açın. 2. Yeni kayıt formuna raf adını girin. 3. Form doğrulamasını inceleyin. 4. Kaydedin ve kayıt listede görünüyorsa kontrol edin.
+
+Stok kalemleri raf kimliğine bağlıdır. Kullanılmakta olan rafı silme işlemi veritabanındaki ilişki politikasından etkilenebilir; silmeden önce ürün kayıtlarını kontrol edin.

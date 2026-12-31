@@ -1,0 +1,8 @@
+DOCKER COMPOSE
+Projects/BlazorApp72/docker-compose.yml iki uygulama hizmeti ve SQL Server yapılandırması içerir. Compose port eşlemeleri ve environment değişkenleri dosyada tanımlıdır. Üretim parolaları yerine yerel ortamda .env/secret yönetimi kullanın; gerçek sırları repoya koymayın.
+
+PORTLAR
+Yerel launch profile HTTPS 7272, HTTP 5272 kullanır. Compose host portları farklıdır; launchSettings adreslerini Docker portlarıyla karıştırmayın. Port doluysa başka süreç/örnek aynı adresi dinliyor olabilir.
+
+BAKIM
+DbScripts/BlazorApp72 içindeki yedekleme/geri yükleme betiklerini sadece doğru hedefte ve önce yedek aldıktan sonra kullanın. Bu kılavuz Docker veya SQL bağlantısının bu bilgisayarda test edildiğini söylemez.

@@ -1,0 +1,11 @@
+BİLEŞENLEŞTİRME
+Components/Pages altında ekranlar; Components/Layout ve Components/Shared altında ortak arayüz parçaları bulunur. XComponents, XTabs ve XDb ad alanları form, liste, sekme ve veri işlemlerini yeniden kullanmak için kullanılır.
+
+VERİ MODELLERİ
+Core/DbModels içinde sayfalama, filtre, satır ve sonuç modelleri; Core/FieldDefinitions içinde ortak alan tanımları yer alır. Core/DbProviders ve Core/UnitOfWorks, SQL erişimini ekran kodundan ayırır.
+
+GÖZDEN GEÇİRME
+Yeni liste alanlarında kolon tanımı, sıralama/filtre davranışı ve sayfalama sözleşmesini birlikte kontrol edin. Alan görünürlüğü tek başına yetkilendirme sayılmaz; hassas işlemlerin sunucu tarafında da denetlenmesi gerekir.
+
+KOD YOLLARI
+Projects/BlazorApp72/Core/DbModels, Core/DbProviders, Core/EFClasses, Core/UnitOfWorks ve Components/Shared. Bileşen kullanımını değiştirmeden önce ilgili ekranın mevcut parametre ve event akışını izleyin.

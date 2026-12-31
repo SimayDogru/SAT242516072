@@ -1,0 +1,5 @@
+DİL AYARLARI
+
+Dil yönetim ekranı /manage/languages yolundadır. Projede RESX ve JSON tabanlı yerelleştirme bileşenleri vardır. Mevcut diller ve değişikliklerin saklanma biçimi çalışma ortamındaki dosyalara/veritabanına bağlı olabilir.
+
+Dil değişikliğinden sonra ekran metnini yenileyin. Eksik çeviri görürseniz ilgili anahtarın kaynak ve dil dosyasında bulunup bulunmadığını yöneticinin kontrol etmesini sağlayın.
